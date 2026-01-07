@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "patients")
@@ -14,19 +16,52 @@ public class Patient {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  @NotBlank
   private String firstName;
+
+  @NotBlank
   private String lastName;
+
+  @NotBlank
+  @Pattern(regexp = "\\d{3}-\\d{2}-\\d{4}")
   private String ssn;
+
+  @NotBlank
+  @Email
   private String email;
+
+  @NotBlank
   private String street;
+
+  @NotBlank
   private String city;
+
+  @NotBlank
+  @Size(min = 2, max = 2)
   private String state;
+
+  @NotBlank
+  @Pattern(regexp = "\\d{5}")
   private String zipCode;
+
+  @NotNull
+  @Min(0)
   private Integer age;
+
+  @NotNull
+  @Positive
   private Integer height;
+
+  @NotNull
+  @Positive
   private Integer weight;
+
+  @NotBlank
   private String insurance;
+
+  @NotBlank
   private String gender;
+
 
   public Patient() {
   }
