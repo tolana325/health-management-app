@@ -1,12 +1,7 @@
 package edu.mtc.finalhealth.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "encounters")
@@ -17,16 +12,44 @@ public class Encounter {
   private Long id;
 
   private String notes;
+
+  @NotBlank
+  @Pattern(regexp = "[A-Z]\\d[A-Z] \\d[A-Z]\\d")
   private String visitCode;
+
+  @NotBlank
   private String provider;
+
+  @NotBlank
+  @Pattern(regexp = "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}")
   private String billingCode;
+
+  @NotBlank
+  @Pattern(regexp = "[A-Z]\\d{2}")
   private String icd10;
+
+  @NotNull
+  @Positive
   private Double totalCost;
+
+  @NotNull
+  @PositiveOrZero
   private Double copay;
+
+  @NotBlank
   private String chiefComplaint;
+
+  @Positive
   private Integer pulse;
+
+  @Positive
   private Integer systolic;
+
+  @Positive
   private Integer diastolic;
+
+  @NotBlank
+  @Pattern(regexp = "\\d{4}-\\d{2}-\\d{2}")
   private String date;
 
   @ManyToOne
@@ -82,91 +105,93 @@ public class Encounter {
     this.notes = notes;
   }
 
-  public String getVisitCode() {
+  public @NotBlank @Pattern(regexp = "[A-Z]\\d[A-Z] \\d[A-Z]\\d") String getVisitCode() {
     return visitCode;
   }
 
-  public void setVisitCode(String visitCode) {
+  public void setVisitCode(
+      @NotBlank @Pattern(regexp = "[A-Z]\\d[A-Z] \\d[A-Z]\\d") String visitCode) {
     this.visitCode = visitCode;
   }
 
-  public String getProvider() {
+  public @NotBlank String getProvider() {
     return provider;
   }
 
-  public void setProvider(String provider) {
+  public void setProvider(@NotBlank String provider) {
     this.provider = provider;
   }
 
-  public String getBillingCode() {
+  public @NotBlank @Pattern(regexp = "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}") String getBillingCode() {
     return billingCode;
   }
 
-  public void setBillingCode(String billingCode) {
+  public void setBillingCode(
+      @NotBlank @Pattern(regexp = "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}") String billingCode) {
     this.billingCode = billingCode;
   }
 
-  public String getIcd10() {
+  public @NotBlank @Pattern(regexp = "[A-Z]\\d{2}") String getIcd10() {
     return icd10;
   }
 
-  public void setIcd10(String icd10) {
+  public void setIcd10(@NotBlank @Pattern(regexp = "[A-Z]\\d{2}") String icd10) {
     this.icd10 = icd10;
   }
 
-  public Double getTotalCost() {
+  public @NotNull @Positive Double getTotalCost() {
     return totalCost;
   }
 
-  public void setTotalCost(Double totalCost) {
+  public void setTotalCost(@NotNull @Positive Double totalCost) {
     this.totalCost = totalCost;
   }
 
-  public Double getCopay() {
+  public @NotNull @PositiveOrZero Double getCopay() {
     return copay;
   }
 
-  public void setCopay(Double copay) {
+  public void setCopay(@NotNull @PositiveOrZero Double copay) {
     this.copay = copay;
   }
 
-  public String getChiefComplaint() {
+  public @NotBlank String getChiefComplaint() {
     return chiefComplaint;
   }
 
-  public void setChiefComplaint(String chiefComplaint) {
+  public void setChiefComplaint(@NotBlank String chiefComplaint) {
     this.chiefComplaint = chiefComplaint;
   }
 
-  public Integer getPulse() {
+  public @Positive Integer getPulse() {
     return pulse;
   }
 
-  public void setPulse(Integer pulse) {
+  public void setPulse(@Positive Integer pulse) {
     this.pulse = pulse;
   }
 
-  public Integer getSystolic() {
+  public @Positive Integer getSystolic() {
     return systolic;
   }
 
-  public void setSystolic(Integer systolic) {
+  public void setSystolic(@Positive Integer systolic) {
     this.systolic = systolic;
   }
 
-  public Integer getDiastolic() {
+  public @Positive Integer getDiastolic() {
     return diastolic;
   }
 
-  public void setDiastolic(Integer diastolic) {
+  public void setDiastolic(@Positive Integer diastolic) {
     this.diastolic = diastolic;
   }
 
-  public String getDate() {
+  public @NotBlank @Pattern(regexp = "\\d{4}-\\d{2}-\\d{2}") String getDate() {
     return date;
   }
 
-  public void setDate(String date) {
+  public void setDate(@NotBlank @Pattern(regexp = "\\d{4}-\\d{2}-\\d{2}") String date) {
     this.date = date;
   }
 

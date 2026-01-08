@@ -116,7 +116,7 @@ public class DataLoader implements CommandLineRunner {
 
     encounterRepository.save(new Encounter(
         "Follow-up visit",
-        "F0L L0W",
+        "S1R 1O2",
         "New Hospital",
         "987.654.321-11",
         "R53",
@@ -132,7 +132,7 @@ public class DataLoader implements CommandLineRunner {
 
     encounterRepository.save(new Encounter(
         "Needs vacation",
-        "REST 01",
+        "R1S 1T2",
         "New Hospital",
         "555.666.777-22",
         "Z72",
@@ -148,11 +148,11 @@ public class DataLoader implements CommandLineRunner {
 
     encounterRepository.save(new Encounter(
         "Capstone complete",
-        "PASS 101",
+        "P1S 1O2",
         "New Hospital",
         "222.333.444-55",
         "Z00",
-        0.00,
+        15.00,
         0.00,
         "Post-graduation relief",
         72,

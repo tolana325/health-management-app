@@ -33,8 +33,7 @@ public class PatientServiceImpl implements PatientService {
   @Override
   public Patient getPatientById(Long id) {
     return patientRepository.findById(id)
-        .orElseThrow(() ->
-            new NotFoundException("Patient not found with id: " + id));
+        .orElseThrow(() -> new NotFoundException("Patient not found with id: " + id));
   }
 
   /**
@@ -53,8 +52,7 @@ public class PatientServiceImpl implements PatientService {
     // Patient must exist (404)
     Patient existingPatient = getPatientById(id);
     // Email must be unique (409)
-    boolean emailExists =
-        patientRepository.existsByEmailAndIdNot(patient.getEmail(), id);
+    boolean emailExists = patientRepository.existsByEmailAndIdNot(patient.getEmail(), id);
     if (emailExists) {
       throw new ConflictException("Email already in use");
     }
@@ -70,8 +68,7 @@ public class PatientServiceImpl implements PatientService {
     Patient patient = getPatientById(id);
     boolean hasEncounters = encounterRepository.existsByPatient(patient);
     if (hasEncounters) {
-      throw new ConflictException(
-          "Cannot delete patient with existing encounters");
+      throw new ConflictException("Cannot delete patient with existing encounters");
     }
 
     patientRepository.delete(patient);
