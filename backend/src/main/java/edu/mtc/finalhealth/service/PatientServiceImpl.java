@@ -5,34 +5,32 @@ import edu.mtc.finalhealth.exceptions.ConflictException;
 import edu.mtc.finalhealth.exceptions.NotFoundException;
 import edu.mtc.finalhealth.repository.EncounterRepository;
 import edu.mtc.finalhealth.repository.PatientRepository;
-import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 
 @Service
-public class PatientServiceImpl {
+public class PatientServiceImpl implements PatientService {
 
   @Autowired
-  PatientRepository patientRepository;
+  private PatientRepository patientRepository;
 
   @Autowired
-  EncounterRepository encounterRepository;
+  private EncounterRepository encounterRepository;
 
   /**
    * Returns all patients.
    */
+  @Override
   public List<Patient> getAllPatients() {
     return patientRepository.findAll();
   }
 
   /**
    * Returns a patient by id.
-   *
-   * @param id patient id
-   * @return patient
-   * @throws NotFoundException if patient does not exist
    */
+  @Override
   public Patient getPatientById(Long id) {
     return patientRepository.findById(id)
         .orElseThrow(() ->
@@ -42,19 +40,34 @@ public class PatientServiceImpl {
   /**
    * Creates a new patient.
    */
+  @Override
   public Patient createPatient(Patient patient) {
     return patientRepository.save(patient);
   }
 
   /**
-   * Deletes a patient if no encounters exist.
-   *
-   * @param id patient id
-   * @throws ConflictException if patient has encounters
+   * Updates an existing patient.
    */
+  @Override
+  public Patient updatePatient(Long id, Patient patient) {
+    // Patient must exist (404)
+    Patient existingPatient = getPatientById(id);
+    // Email must be unique (409)
+    boolean emailExists =
+        patientRepository.existsByEmailAndIdNot(patient.getEmail(), id);
+    if (emailExists) {
+      throw new ConflictException("Email already in use");
+    }
+    patient.setId(existingPatient.getId());
+    return patientRepository.save(patient);
+  }
+
+  /**
+   * Deletes a patient if no encounters exist.
+   */
+  @Override
   public void deletePatient(Long id) {
     Patient patient = getPatientById(id);
-
     boolean hasEncounters = encounterRepository.existsByPatient(patient);
     if (hasEncounters) {
       throw new ConflictException(
@@ -64,4 +77,3 @@ public class PatientServiceImpl {
     patientRepository.delete(patient);
   }
 }
-

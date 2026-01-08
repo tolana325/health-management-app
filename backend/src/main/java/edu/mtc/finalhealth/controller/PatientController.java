@@ -43,6 +43,17 @@ public class PatientController {
   public Patient createPatient(@Valid @RequestBody Patient patient) {
     return patientService.createPatient(patient);
   }
+  /**
+   * PUT /patients/{id}
+   * Updates an existing patient.
+   */
+  @PutMapping("/{id}")
+  public Patient updatePatient(
+      @PathVariable Long id,
+      @Valid @RequestBody Patient patient
+  ) {
+    return patientService.updatePatient(id, patient);
+  }
 
   /**
    * DELETE /patients/{id}

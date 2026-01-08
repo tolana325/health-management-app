@@ -30,6 +30,14 @@ public class EncounterController {
   ) {
     return encounterService.createEncounter(patientId, encounter);
   }
+  @PutMapping("/{encounterId}")
+  public Encounter updateEncounter(
+      @PathVariable Long patientId,
+      @PathVariable Long encounterId,
+      @RequestBody Encounter encounter
+  ) {
+    return encounterService.updateEncounter(patientId, encounterId, encounter);
+  }
 
   /**
    * Returns all encounters for a patient.
