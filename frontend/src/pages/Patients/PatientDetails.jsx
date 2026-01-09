@@ -1,98 +1,80 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-
 import { getPatientById } from '../../services/patientService';
-import './PatientDetails.css';
 import { getEncountersByPatientId } from '../../services/encounterService';
 
-
 const PatientDetails = () => {
-
-    const [encounters, setEncounters] = useState([]);
-const [encounterError, setEncounterError] = useState(null);
-
   const { id } = useParams();
   const navigate = useNavigate();
 
   const [patient, setPatient] = useState(null);
+  const [encounters, setEncounters] = useState([]);
   const [error, setError] = useState(null);
+  const [encounterError, setEncounterError] = useState(null);
 
- useEffect(() => {
-  fetchPatient();
-}, [id]);
 
+  useEffect(() => {
+    fetchPatient();
+    fetchEncounters();
+  }, [id]);
 
   const fetchPatient = async () => {
     try {
       const data = await getPatientById(id);
       setPatient(data);
-    } catch (err) {
-      setError('Unable to load patient details');
+    } catch {
+      setError('Unable to load patient');
     }
   };
 
-  if (error) {
-    return <p>{error}</p>;
-  }
-
-  if (!patient) {
-    return <p>Loading patient details...</p>;
-  }
-  useEffect(() => {
-  fetchEncounters();
-}, [id]);
   const fetchEncounters = async () => {
-  try {
-    const data = await getEncountersByPatientId(id);
-    setEncounters(data);
-  } catch (err) {
-    setEncounterError('Unable to load encounters');
-  }
-};
+    try {
+      const data = await getEncountersByPatientId(id);
+      setEncounters(data);
+    } catch {
+      setEncounterError('Unable to load encounters');
+    }
+  };
 
+  if (error) return <p>{error}</p>;
+  if (!patient) return <p>Loading patient...</p>;
 
   return (
     <div>
       <h2>Patient Details</h2>
 
-      <p>
-        <strong>Name:</strong> {patient.firstName} {patient.lastName}
-      </p>
-      <p>
-        <strong>Age:</strong> {patient.age}
-      </p>
-      <p>
-        <strong>Gender:</strong> {patient.gender}
-      </p>
+      <p>{patient.firstName} {patient.lastName}</p>
 
-      <button onClick={() => navigate('/patients')}>
-        Back to Patients
-      </button>
       <h3>Encounters</h3>
+      <button
+  onClick={() => navigate(`/patients/${id}/encounters/new`)}
+>
+  Create Encounter
+</button>
 
-{encounterError && <p>{encounterError}</p>}
 
-{encounters.length === 0 && !encounterError && (
-  <p>No encounters found.</p>
-)}
+      {encounterError && <p>{encounterError}</p>}
 
-<ul>
-  {encounters.map((encounter) => (
-    <li key={encounter.id}>
-  {encounter.visitCode} — {encounter.provider} — {encounter.date}
+      {encounters.length === 0 && !encounterError && (
+        <p>No encounters found.</p>
+      )}
 
-  <button
-    onClick={() =>
-      navigate(`/patients/${id}/encounters/${encounter.id}`)
-    }
-  >
-    View Details
-  </button>
-</li>
+      <ul>
+        {encounters.map((encounter) => (
+  <li key={encounter.id}>
+    {encounter.visitCode} — {encounter.provider} — {encounter.date}
 
-  ))}
-</ul>
+    <button
+      onClick={() =>
+        navigate(`/patients/${id}/encounters/${encounter.id}`)
+      }
+    >
+      View Details
+    </button>
+  </li>
+))}
 
+      </ul>
     </div>
   );
 };

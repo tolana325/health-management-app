@@ -3,8 +3,9 @@ const BASE_URL = 'http://localhost:8080';
 /**
  * Get encounters by patient id
  */
-export const getEncountersByPatientId = async (patientId, encounterId) => {
-  const response = await fetch(`${BASE_URL}/patients/${patientId}/encounters/$(encounterId)`);
+export const getEncountersByPatientId = async (patientId) => {
+  const response = await fetch(`${BASE_URL}/patients/${patientId}/encounters`)
+
 
   if (!response.ok) {
     throw new Error('Failed to fetch encounters');
@@ -19,6 +20,22 @@ export const getEncounterById = async (patientId, encounterId) => {
 
   if (!response.ok) {
     throw new Error('Failed to fetch encounter');
+  }
+
+  return response.json();
+};
+export const createEncounter = async (patientId, encounter) => {
+  const response = await fetch(
+    `${BASE_URL}/patients/${patientId}/encounters`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(encounter),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error('Failed to create encounter');
   }
 
   return response.json();

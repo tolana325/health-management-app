@@ -4,6 +4,8 @@ import PatientsList from './pages/Patients/PatientsList';
 import PatientDetails from './pages/Patients/PatientDetails';
 import NotFound from './components/NotFound';
 import EncounterDetails from './pages/Encounters/EncounterDetails';
+import CreateEncounter from './pages/Encounters/CreateEncounter';
+
 
 
 const App = () => {
@@ -17,6 +19,11 @@ const App = () => {
   path="/patients/:patientId/encounters/:encounterId"
   element={<EncounterDetails />}
 />
+<Route
+  path="/patients/:patientId/encounters/new"
+  element={<CreateEncounter />}
+/>
+
 
         <Route path="*" element={<NotFound />} />
       </Routes>
