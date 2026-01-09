@@ -53,6 +53,14 @@ const EncounterDetails = () => {
       <button onClick={() => navigate(`/patients/${patientId}`)}>
         Back to Patient Details
       </button>
+      <button
+  onClick={() =>
+    navigate(`/patients/${patientId}/encounters/${encounterId}/edit`)
+  }
+>
+  Edit Encounter
+</button>
+
     </div>
   );
 };

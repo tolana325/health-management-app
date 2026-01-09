@@ -40,3 +40,19 @@ export const createEncounter = async (patientId, encounter) => {
 
   return response.json();
 };
+export const updateEncounter = async (patientId, encounterId, encounter) => {
+  const response = await fetch(
+    `${BASE_URL}/patients/${patientId}/encounters/${encounterId}`,
+    {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(encounter),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error('Failed to update encounter');
+  }
+
+  return response.json();
+};
