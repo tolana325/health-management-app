@@ -49,16 +49,19 @@ public class PatientServiceImpl implements PatientService {
    */
   @Override
   public Patient updatePatient(Long id, Patient patient) {
-    // Patient must exist (404)
     Patient existingPatient = getPatientById(id);
-    // Email must be unique (409)
-    boolean emailExists = patientRepository.existsByEmailAndIdNot(patient.getEmail(), id);
+
+    boolean emailExists =
+        patientRepository.existsByEmailAndIdNot(patient.getEmail(), id);
     if (emailExists) {
       throw new ConflictException("Email already in use");
     }
-    patient.setId(existingPatient.getId());
-    return patientRepository.save(patient);
+
+    existingPatient.updateFrom(patient);
+
+    return patientRepository.save(existingPatient);
   }
+
 
   /**
    * Deletes a patient if no encounters exist.

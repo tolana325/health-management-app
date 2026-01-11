@@ -20,19 +20,19 @@ const EditPatient = () => {
     try {
       const data = await getPatientById(id);
       setForm({
-        firstName: data.firstName || '',
-        lastName: data.lastName || '',
-        ssn: data.ssn || '',
-        email: data.email || '',
-        street: data.street || '',
-        city: data.city || '',
-        state: data.state || '',
-        zip: data.zip || '',
-        age: data.age || '',
-        height: data.height || '',
-        weight: data.weight || '',
-        insurance: data.insurance || '',
-        gender: data.gender || '',
+        firstName: data.firstName ?? '',
+  lastName: data.lastName ?? '',
+  ssn: data.ssn ?? '',
+  email: data.email ?? '',
+  street: data.street ?? '',
+  city: data.city ?? '',
+  state: data.state ?? '',
+  zipCode: data.zipCode ?? '',
+  age: data.age ?? '',
+  height: data.height ?? '',
+  weight: data.weight ?? '',
+  insurance: data.insurance ?? '',
+  gender: data.gender ?? '',
       });
     } catch {
       setError('Unable to load patient');
@@ -47,7 +47,14 @@ const EditPatient = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await updatePatient(id, form);
+     await updatePatient(id, {
+  id: Number(id),
+  ...form,
+  age: Number(form.age),
+  height: Number(form.height),
+  weight: Number(form.weight),
+});
+
       navigate(`/patients/${id}`);
     } catch {
       setError('Unable to update patient');

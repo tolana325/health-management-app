@@ -10,4 +10,6 @@ public interface EncounterService {
   List<Encounter> getEncountersByPatient(Long patientId);
 
   Encounter updateEncounter(Long patientId, Long encounterId, Encounter encounter);
+
+  Encounter getEncounterById(Long patientId, Long encounterId);
 }

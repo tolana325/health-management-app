@@ -2,12 +2,13 @@ package edu.mtc.finalhealth.controller;
 
 import edu.mtc.finalhealth.entity.Encounter;
 import edu.mtc.finalhealth.service.EncounterServiceImpl;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/patients/{patientId}/encounters")
 public class EncounterController {
@@ -26,7 +27,7 @@ public class EncounterController {
   @ResponseStatus(HttpStatus.CREATED)
   public Encounter createEncounter(
       @PathVariable Long patientId,
-      @RequestBody Encounter encounter
+     @Valid @RequestBody Encounter encounter
   ) {
     return encounterService.createEncounter(patientId, encounter);
   }
@@ -34,7 +35,7 @@ public class EncounterController {
   public Encounter updateEncounter(
       @PathVariable Long patientId,
       @PathVariable Long encounterId,
-      @RequestBody Encounter encounter
+      @Valid @RequestBody Encounter encounter
   ) {
     return encounterService.updateEncounter(patientId, encounterId, encounter);
   }
@@ -49,4 +50,12 @@ public class EncounterController {
   public List<Encounter> getEncountersByPatient(@PathVariable Long patientId) {
     return encounterService.getEncountersByPatient(patientId);
   }
+  @GetMapping("/{encounterId}")
+  public Encounter getEncounterById(
+      @PathVariable Long patientId,
+      @PathVariable Long encounterId
+  ) {
+    return encounterService.getEncounterById(patientId, encounterId);
+  }
+
 }

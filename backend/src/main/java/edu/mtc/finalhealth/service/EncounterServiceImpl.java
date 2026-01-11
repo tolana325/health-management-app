@@ -6,9 +6,11 @@ import edu.mtc.finalhealth.exceptions.NotFoundException;
 import edu.mtc.finalhealth.repository.EncounterRepository;
 import edu.mtc.finalhealth.repository.PatientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class EncounterServiceImpl implements EncounterService {
@@ -38,6 +40,16 @@ public class EncounterServiceImpl implements EncounterService {
     Patient patient = patientRepository.findById(patientId)
         .orElseThrow(() -> new NotFoundException("Patient not found with id: " + patientId));
     return encounterRepository.findByPatient(patient);
+  }
+  @Override
+  public Encounter getEncounterById(Long patientId, Long encounterId) {
+    return encounterRepository
+        .findById(encounterId)
+        .filter(e -> e.getPatient().getId().equals(patientId))
+        .orElseThrow(() -> new ResponseStatusException(
+            HttpStatus.NOT_FOUND,
+            "Encounter not found"
+        ));
   }
 
   /**

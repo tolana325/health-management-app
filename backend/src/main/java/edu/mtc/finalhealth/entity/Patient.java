@@ -37,11 +37,11 @@ public class Patient {
   private String city;
 
   @NotBlank
-  @Size(min = 2, max = 2)
+  @Pattern(regexp = "[A-Z]{2}")
   private String state;
 
   @NotBlank
-  @Pattern(regexp = "\\d{5}")
+  @Pattern(regexp = "\\d{5}(-\\d{4})?")
   private String zipCode;
 
   @NotNull
@@ -207,4 +207,20 @@ public class Patient {
   public void setGender(String gender) {
     this.gender = gender;
   }
+
+  public void updateFrom(Patient patient) {
+    this.firstName = patient.firstName;
+    this.lastName = patient.lastName;
+    this.ssn = patient.ssn;
+    this.email = patient.email;
+    this.street = patient.street;
+    this.city = patient.city;
+    this.state = patient.state;
+    this.zipCode = patient.zipCode;
+    this.age = patient.age;
+    this.height = patient.height;
+    this.weight = patient.weight;
+    this.insurance = patient.insurance;
+    this.gender = patient.gender;}
+
 }

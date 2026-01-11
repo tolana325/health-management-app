@@ -105,93 +105,91 @@ public class Encounter {
     this.notes = notes;
   }
 
-  public @NotBlank @Pattern(regexp = "[A-Z]\\d[A-Z] \\d[A-Z]\\d") String getVisitCode() {
+  public String getVisitCode() {
     return visitCode;
   }
 
-  public void setVisitCode(
-      @NotBlank @Pattern(regexp = "[A-Z]\\d[A-Z] \\d[A-Z]\\d") String visitCode) {
+  public void setVisitCode(String visitCode) {
     this.visitCode = visitCode;
   }
 
-  public @NotBlank String getProvider() {
+  public String getProvider() {
     return provider;
   }
 
-  public void setProvider(@NotBlank String provider) {
+  public void setProvider(String provider) {
     this.provider = provider;
   }
 
-  public @NotBlank @Pattern(regexp = "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}") String getBillingCode() {
+  public String getBillingCode() {
     return billingCode;
   }
 
-  public void setBillingCode(
-      @NotBlank @Pattern(regexp = "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}") String billingCode) {
+  public void setBillingCode(String billingCode) {
     this.billingCode = billingCode;
   }
 
-  public @NotBlank @Pattern(regexp = "[A-Z]\\d{2}") String getIcd10() {
+  public String getIcd10() {
     return icd10;
   }
 
-  public void setIcd10(@NotBlank @Pattern(regexp = "[A-Z]\\d{2}") String icd10) {
+  public void setIcd10(String icd10) {
     this.icd10 = icd10;
   }
 
-  public @NotNull @Positive Double getTotalCost() {
+  public Double getTotalCost() {
     return totalCost;
   }
 
-  public void setTotalCost(@NotNull @Positive Double totalCost) {
+  public void setTotalCost(Double totalCost) {
     this.totalCost = totalCost;
   }
 
-  public @NotNull @PositiveOrZero Double getCopay() {
+  public Double getCopay() {
     return copay;
   }
 
-  public void setCopay(@NotNull @PositiveOrZero Double copay) {
+  public void setCopay(Double copay) {
     this.copay = copay;
   }
 
-  public @NotBlank String getChiefComplaint() {
+  public String getChiefComplaint() {
     return chiefComplaint;
   }
 
-  public void setChiefComplaint(@NotBlank String chiefComplaint) {
+  public void setChiefComplaint(String chiefComplaint) {
     this.chiefComplaint = chiefComplaint;
   }
 
-  public @Positive Integer getPulse() {
+  public Integer getPulse() {
     return pulse;
   }
 
-  public void setPulse(@Positive Integer pulse) {
+  public void setPulse(Integer pulse) {
     this.pulse = pulse;
   }
 
-  public @Positive Integer getSystolic() {
+  public Integer getSystolic() {
     return systolic;
   }
 
-  public void setSystolic(@Positive Integer systolic) {
+  public void setSystolic(Integer systolic) {
     this.systolic = systolic;
   }
 
-  public @Positive Integer getDiastolic() {
+  public Integer getDiastolic() {
     return diastolic;
   }
 
-  public void setDiastolic(@Positive Integer diastolic) {
+  public void setDiastolic(Integer diastolic) {
     this.diastolic = diastolic;
   }
 
-  public @NotBlank @Pattern(regexp = "\\d{4}-\\d{2}-\\d{2}") String getDate() {
+  public String getDate() {
     return date;
   }
 
-  public void setDate(@NotBlank @Pattern(regexp = "\\d{4}-\\d{2}-\\d{2}") String date) {
+  public void setDate(String date) {
     this.date = date;
   }
 

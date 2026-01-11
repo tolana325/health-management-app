@@ -4,7 +4,7 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <artifactId>final-health-backend</artifactId>
   <name>Final Health Backend</name>
-  <description>An API for persisting Pets and their related Vaccinations to a postgres database
+  <description>Health
   </description>
   <groupId>edu.mtc.training</groupId>
   <modelVersion>4.0.0</modelVersion>
