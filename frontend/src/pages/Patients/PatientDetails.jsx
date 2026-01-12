@@ -43,7 +43,17 @@ const PatientDetails = () => {
     <div>
       <h2>Patient Details</h2>
 
-      <p>{patient.firstName} {patient.lastName}</p>
+<p>
+  <strong>Name:</strong> {patient.firstName} {patient.lastName}
+</p>
+
+<p>
+  <strong>Age:</strong> {patient.age}
+</p>
+
+<p>
+  <strong>Gender:</strong> {patient.gender}
+</p>
 <button
   onClick={() => navigate(`/patients/${id}/edit`)}
 >

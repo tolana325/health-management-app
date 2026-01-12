@@ -56,3 +56,15 @@ export const createPatient = async (patient) => {
 
   return response.json();
 };
+export const deletePatient = async (id) => {
+  const response = await fetch(`${BASE_URL}/patients/${id}`, {
+    method: 'DELETE',
+  });
+
+  if (!response.ok) {
+    if (response.status === 409) {
+      throw new Error('Patient has encounters');
+    }
+    throw new Error('Failed to delete patient');
+  }
+};

@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { getAllPatients } from '../../services/patientService';
+import { getAllPatients, deletePatient } from '../../services/patientService';
 import './PatientsList.css';
+
+
 
 const PatientList = () => {
   const [patients, setPatients] = useState([]);
   const [error, setError] = useState(null);
+  const [deleteError, setDeleteError] = useState(null);
+
 
   const navigate = useNavigate();
 
@@ -22,10 +26,27 @@ const PatientList = () => {
       setError('Unable to load patients');
     }
   };
+const handleDelete = async (id) => {
+  try {
+    setDeleteError(null);
+    await deletePatient(id);
+    setPatients((prev) => prev.filter((p) => p.id !== id));
+  } catch (err) {
+    setDeleteError('Cannot delete patient with existing encounters');
+  }
+};
+
 
   return (
     <div>
       <h2>Patients</h2>
+
+{deleteError && (
+  <p style={{ color: 'red' }}>
+    Cannot delete patient with existing encounters
+  </p>
+)}
+
 <button onClick={() => navigate('/patients/new')}>
   Create Patient
 </button>
@@ -44,7 +65,10 @@ const PatientList = () => {
             >
               View Details
             </button>
-            
+            <button onClick={() => handleDelete(patient.id)}>
+  Delete
+</button>
+
           </li>
         ))}
       </ul>
