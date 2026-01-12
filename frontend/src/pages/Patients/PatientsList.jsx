@@ -26,7 +26,9 @@ const PatientList = () => {
   return (
     <div>
       <h2>Patients</h2>
-
+<button onClick={() => navigate('/patients/new')}>
+  Create Patient
+</button>
       {error && <p>{error}</p>}
 
       {patients.length === 0 && !error && <p>No patients found.</p>}
@@ -42,6 +44,7 @@ const PatientList = () => {
             >
               View Details
             </button>
+            
           </li>
         ))}
       </ul>

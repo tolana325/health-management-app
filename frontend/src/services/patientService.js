@@ -41,3 +41,18 @@ export const updatePatient = async (id, patient) => {
 
   return response.json();
 };
+export const createPatient = async (patient) => {
+  const response = await fetch(`${BASE_URL}/patients`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(patient),
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to create patient');
+  }
+
+  return response.json();
+};
