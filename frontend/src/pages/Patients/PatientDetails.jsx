@@ -43,13 +43,25 @@ const PatientDetails = () => {
     <div>
       <h2>Patient Details</h2>
 
+
+<p><strong>ID:</strong> {patient.id}</p>
 <p>
   <strong>Name:</strong> {patient.firstName} {patient.lastName}
 </p>
-
+<p><strong>SSN:</strong> {patient.ssn}</p>
+<p><strong>Email:</strong> {patient.email}</p>
+<p><strong>Street:</strong> {patient.street}</p>
+<p><strong>City:</strong> {patient.city}</p>
+<p><strong>State:</strong> {patient.state}</p>
+<p><strong>Zip Code:</strong> {patient.zipCode}</p>
 <p>
   <strong>Age:</strong> {patient.age}
 </p>
+<p><strong>Height:</strong> {patient.height}</p>
+<p><strong>Weight:</strong> {patient.weight}</p>
+<p><strong>Insurance:</strong> {patient.insurance}</p>
+
+
 
 <p>
   <strong>Gender:</strong> {patient.gender}
@@ -78,7 +90,7 @@ const PatientDetails = () => {
       <ul>
         {encounters.map((encounter) => (
   <li key={encounter.id}>
-    {encounter.visitCode} — {encounter.provider} — {encounter.date}
+     <strong>ID:</strong> {encounter.id} - {encounter.visitCode} - {encounter.provider} -{encounter.date}
 
     <button
       onClick={() =>
@@ -88,7 +100,11 @@ const PatientDetails = () => {
       View Details
     </button>
   </li>
+  
 ))}
+<button onClick={() => navigate('/patients')}>
+  Back to Patient List
+</button>
 
       </ul>
     </div>

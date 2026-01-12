@@ -37,8 +37,10 @@ const EncounterDetails = () => {
       <h2>Encounter Details</h2>
 
       <p><strong>ID:</strong> {encounter.id}</p>
-      <p><strong>Visit Code:</strong> {encounter.visitCode}</p>
-      <p><strong>Provider:</strong> {encounter.provider}</p>
+      <p><strong>Notes:</strong> {encounter.notes}</p>
+       <p><strong>Visit Code:</strong> {encounter.visitCode}</p>
+      
+       <p><strong>Provider:</strong> {encounter.provider}</p>
       <p><strong>Billing Code:</strong> {encounter.billingCode}</p>
       <p><strong>ICD10:</strong> {encounter.icd10}</p>
       <p><strong>Total Cost:</strong> {encounter.totalCost}</p>
@@ -46,9 +48,9 @@ const EncounterDetails = () => {
       <p><strong>Chief Complaint:</strong> {encounter.chiefComplaint}</p>
       <p><strong>Pulse:</strong> {encounter.pulse}</p>
       <p><strong>Systolic:</strong> {encounter.systolicPressure}</p>
-      <p><strong>Diastolic:</strong> {encounter.diastolicPressure}</p>
+      <p><strong>Diastolic:</strong> {encounter.diastolicPressure}</p> 
       <p><strong>Date:</strong> {encounter.date}</p>
-      <p><strong>Notes:</strong> {encounter.notes}</p>
+     
 
       <button onClick={() => navigate(`/patients/${patientId}`)}>
         Back to Patient Details

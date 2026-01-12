@@ -10,14 +10,14 @@ const EditPatient = () => {
   const navigate = useNavigate();
 
   const [form, setForm] = useState(null);
-  const [error, setError] = useState(null);
+  const [errors, setErrors] = useState({});
 
   useEffect(() => {
     fetchPatient();
   }, [id]);
 
   const fetchPatient = async () => {
-    try {
+
       const data = await getPatientById(id);
       setForm({
         firstName: data.firstName ?? '',
@@ -34,9 +34,45 @@ const EditPatient = () => {
   insurance: data.insurance ?? '',
   gender: data.gender ?? '',
       });
-    } catch {
-      setError('Unable to load patient');
+
+  };
+ const validatePatient = () => {
+    const newErrors = {};
+    const isBlank = (v) => !v || v.trim() === '';
+
+    if (isBlank(form.firstName)) newErrors.firstName = 'First name is required';
+    if (isBlank(form.lastName)) newErrors.lastName = 'Last name is required';
+
+    if (!/^\d{3}-\d{2}-\d{4}$/.test(form.ssn)) {
+      newErrors.ssn = 'SSN must be in format xxx-xx-xxxx';
     }
+
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+      newErrors.email = 'Invalid email format';
+    }
+
+    if (isBlank(form.street)) newErrors.street = 'Street is required';
+    if (isBlank(form.city)) newErrors.city = 'City is required';
+
+    if (!/^[A-Z]{2}$/.test(form.state)) {
+      newErrors.state = 'State must be a 2-letter code';
+    }
+
+    if (!/^\d{5}(-\d{4})?$/.test(form.zipCode)) {
+      newErrors.zipCode = 'Invalid zip code format';
+    }
+
+    if (isNaN(form.age)) newErrors.age = 'Age must be a number';
+    if (isNaN(form.height)) newErrors.height = 'Height must be a number';
+    if (isNaN(form.weight)) newErrors.weight = 'Weight must be a number';
+
+    if (isBlank(form.insurance)) newErrors.insurance = 'Insurance is required';
+
+    if (!['Male', 'Female', 'Other'].includes(form.gender)) {
+      newErrors.gender = 'Gender must be Male, Female, or Other';
+    }
+
+    return newErrors;
   };
 
   const handleChange = (e) => {
@@ -46,7 +82,11 @@ const EditPatient = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
+    const validationErrors = validatePatient();
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) return;
+  
      await updatePatient(id, {
   id: Number(id),
   ...form,
@@ -56,18 +96,12 @@ const EditPatient = () => {
 });
 
       navigate(`/patients/${id}`);
-    } catch {
-      setError('Unable to update patient');
-    }
-  };
 
-  if (error) return <p>{error}</p>;
-  if (!form) return <p>Loading patient...</p>;
+  };
 
   return (
     <div>
       <h2>Edit Patient</h2>
-
       <form onSubmit={handleSubmit}>
         {Object.keys(form).map((key) => (
           <div key={key}>
@@ -77,6 +111,7 @@ const EditPatient = () => {
               value={form[key]}
               onChange={handleChange}
             />
+            {errors[key] && <p>{errors[key]}</p>}
           </div>
         ))}
 
