@@ -1,5 +1,6 @@
-package edu.mtc.finalhealth.service;
+package edu.mtc.finalhealth.services;
 
+import edu.mtc.finalhealth.PatientServiceImpl;
 import edu.mtc.finalhealth.entity.Patient;
 import edu.mtc.finalhealth.exceptions.ConflictException;
 import edu.mtc.finalhealth.exceptions.NotFoundException;

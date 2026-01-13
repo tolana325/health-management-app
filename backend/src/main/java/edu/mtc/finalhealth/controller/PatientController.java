@@ -1,7 +1,7 @@
 package edu.mtc.finalhealth.controller;
 
 import edu.mtc.finalhealth.entity.Patient;
-import edu.mtc.finalhealth.service.PatientServiceImpl;
+import edu.mtc.finalhealth.PatientServiceImpl;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

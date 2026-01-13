@@ -1,4 +1,4 @@
-package edu.mtc.finalhealth.service;
+package edu.mtc.finalhealth;
 
 import edu.mtc.finalhealth.entity.Patient;
 import edu.mtc.finalhealth.exceptions.ConflictException;

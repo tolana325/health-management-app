@@ -514,3 +514,124 @@ Caused by: org.postgresql.util.PSQLException: FATAL: database "wrongbd" does not
 2026-01-13T14:01:53.631-05:00  INFO 25948 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
 2026-01-13T14:01:53.656-05:00  INFO 25948 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
 2026-01-13T14:01:53.660-05:00  INFO 25948 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-13T14:36:09.329-05:00  INFO 17480 --- [main] e.m.f.controllers.PatientControllerIT    : Starting PatientControllerIT using Java 24.0.1 with PID 17480 (started by Student in C:\Users\Student\Desktop\code\module7\final-health-project\backend)
+2026-01-13T14:36:09.331-05:00  INFO 17480 --- [main] e.m.f.controllers.PatientControllerIT    : No active profile set, falling back to 1 default profile: "default"
+2026-01-13T14:36:10.164-05:00  INFO 17480 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-13T14:36:10.245-05:00  INFO 17480 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 66 ms. Found 2 JPA repository interfaces.
+2026-01-13T14:36:10.805-05:00  INFO 17480 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-13T14:36:10.942-05:00  INFO 17480 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.22.Final
+2026-01-13T14:36:11.002-05:00  INFO 17480 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-01-13T14:36:11.569-05:00  INFO 17480 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-13T14:36:11.621-05:00  INFO 17480 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-13T14:36:11.912-05:00  INFO 17480 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7b3feb26
+2026-01-13T14:36:11.914-05:00  INFO 17480 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-13T14:36:11.982-05:00  WARN 17480 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-13T14:36:12.013-05:00  INFO 17480 --- [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-13T14:36:13.520-05:00  INFO 17480 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-13T14:36:13.622-05:00  INFO 17480 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-13T14:36:14.418-05:00  WARN 17480 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-13T14:36:15.055-05:00  INFO 17480 --- [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-01-13T14:36:15.056-05:00  INFO 17480 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-01-13T14:36:15.058-05:00  INFO 17480 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-01-13T14:36:15.097-05:00  INFO 17480 --- [main] e.m.f.controllers.PatientControllerIT    : Started PatientControllerIT in 6.32 seconds (process running for 7.716)
+2026-01-13T14:36:15.832-05:00  WARN 17480 --- [main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public edu.mtc.finalhealth.entity.Patient edu.mtc.finalhealth.controller.PatientController.createPatient(edu.mtc.finalhealth.entity.Patient): [Field error in object 'patient' on field 'ssn': rejected value [null]; codes [NotBlank.patient.ssn,NotBlank.ssn,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [patient.ssn,ssn]; arguments []; default message [ssn]]; default message [must not be blank]] ]
+2026-01-13T14:36:15.898-05:00  INFO 17480 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-13T14:36:15.923-05:00  INFO 17480 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-13T14:36:15.930-05:00  INFO 17480 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-13T14:50:57.562-05:00  INFO 25064 --- [main] e.m.f.controllers.PatientControllerIT    : Starting PatientControllerIT using Java 24.0.1 with PID 25064 (started by Student in C:\Users\Student\Desktop\code\module7\final-health-project\backend)
+2026-01-13T14:50:57.564-05:00  INFO 25064 --- [main] e.m.f.controllers.PatientControllerIT    : No active profile set, falling back to 1 default profile: "default"
+2026-01-13T14:50:58.345-05:00  INFO 25064 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-13T14:50:58.412-05:00  INFO 25064 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 57 ms. Found 2 JPA repository interfaces.
+2026-01-13T14:50:58.910-05:00  INFO 25064 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-13T14:50:58.964-05:00  INFO 25064 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.22.Final
+2026-01-13T14:50:58.993-05:00  INFO 25064 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-01-13T14:50:59.370-05:00  INFO 25064 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-13T14:50:59.400-05:00  INFO 25064 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-13T14:50:59.605-05:00  INFO 25064 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@69d2fb0a
+2026-01-13T14:50:59.606-05:00  INFO 25064 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-13T14:50:59.647-05:00  WARN 25064 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-13T14:50:59.669-05:00  INFO 25064 --- [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-13T14:51:00.704-05:00  INFO 25064 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-13T14:51:00.762-05:00  INFO 25064 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-13T14:51:01.449-05:00  WARN 25064 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-13T14:51:01.912-05:00  INFO 25064 --- [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-01-13T14:51:01.913-05:00  INFO 25064 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-01-13T14:51:01.914-05:00  INFO 25064 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-01-13T14:51:01.943-05:00  INFO 25064 --- [main] e.m.f.controllers.PatientControllerIT    : Started PatientControllerIT in 4.894 seconds (process running for 6.238)
+2026-01-13T14:51:02.740-05:00  INFO 25064 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-13T14:51:02.759-05:00  INFO 25064 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-13T14:51:02.768-05:00  INFO 25064 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-13T14:51:22.141-05:00  INFO 3760 --- [main] e.m.f.controllers.PatientControllerIT    : Starting PatientControllerIT using Java 24.0.1 with PID 3760 (started by Student in C:\Users\Student\Desktop\code\module7\final-health-project\backend)
+2026-01-13T14:51:22.143-05:00  INFO 3760 --- [main] e.m.f.controllers.PatientControllerIT    : No active profile set, falling back to 1 default profile: "default"
+2026-01-13T14:51:22.956-05:00  INFO 3760 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-13T14:51:23.022-05:00  INFO 3760 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 53 ms. Found 2 JPA repository interfaces.
+2026-01-13T14:51:23.513-05:00  INFO 3760 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-13T14:51:23.589-05:00  INFO 3760 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.22.Final
+2026-01-13T14:51:23.623-05:00  INFO 3760 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-01-13T14:51:24.028-05:00  INFO 3760 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-13T14:51:24.057-05:00  INFO 3760 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-13T14:51:24.289-05:00  INFO 3760 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5abbb273
+2026-01-13T14:51:24.291-05:00  INFO 3760 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-13T14:51:24.331-05:00  WARN 3760 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-13T14:51:24.356-05:00  INFO 3760 --- [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-13T14:51:25.675-05:00  INFO 3760 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-13T14:51:25.749-05:00  INFO 3760 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-13T14:51:26.575-05:00  WARN 3760 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-13T14:51:27.375-05:00  INFO 3760 --- [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-01-13T14:51:27.375-05:00  INFO 3760 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-01-13T14:51:27.376-05:00  INFO 3760 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-01-13T14:51:27.418-05:00  INFO 3760 --- [main] e.m.f.controllers.PatientControllerIT    : Started PatientControllerIT in 5.772 seconds (process running for 7.303)
+2026-01-13T14:51:28.438-05:00  INFO 3760 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-13T14:51:28.459-05:00  INFO 3760 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-13T14:51:28.472-05:00  INFO 3760 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-13T14:52:45.146-05:00  INFO 808 --- [main] e.m.f.controllers.EncounterControllerIT  : Starting EncounterControllerIT using Java 24.0.1 with PID 808 (started by Student in C:\Users\Student\Desktop\code\module7\final-health-project\backend)
+2026-01-13T14:52:45.148-05:00  INFO 808 --- [main] e.m.f.controllers.EncounterControllerIT  : No active profile set, falling back to 1 default profile: "default"
+2026-01-13T14:52:45.966-05:00  INFO 808 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-13T14:52:46.035-05:00  INFO 808 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 56 ms. Found 2 JPA repository interfaces.
+2026-01-13T14:52:46.552-05:00  INFO 808 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-13T14:52:46.616-05:00  INFO 808 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.22.Final
+2026-01-13T14:52:46.652-05:00  INFO 808 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-01-13T14:52:47.055-05:00  INFO 808 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-13T14:52:47.087-05:00  INFO 808 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-13T14:52:47.286-05:00  INFO 808 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7b3feb26
+2026-01-13T14:52:47.288-05:00  INFO 808 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-13T14:52:47.320-05:00  WARN 808 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-13T14:52:47.339-05:00  INFO 808 --- [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-13T14:52:48.346-05:00  INFO 808 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-13T14:52:48.408-05:00  INFO 808 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-13T14:52:49.002-05:00  WARN 808 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-13T14:52:49.474-05:00  INFO 808 --- [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-01-13T14:52:49.475-05:00  INFO 808 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-01-13T14:52:49.476-05:00  INFO 808 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-01-13T14:52:49.508-05:00  INFO 808 --- [main] e.m.f.controllers.EncounterControllerIT  : Started EncounterControllerIT in 4.863 seconds (process running for 6.151)
+2026-01-13T14:52:50.322-05:00  INFO 808 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-13T14:52:50.339-05:00  INFO 808 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-13T14:52:50.342-05:00  INFO 808 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

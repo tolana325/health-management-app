@@ -1,7 +1,7 @@
 package edu.mtc.finalhealth.controller;
 
 import edu.mtc.finalhealth.entity.Encounter;
-import edu.mtc.finalhealth.service.EncounterServiceImpl;
+import edu.mtc.finalhealth.EncounterServiceImpl;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
