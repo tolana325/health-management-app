@@ -1,12 +1,13 @@
 package edu.mtc.finalhealth.services;
 
-import edu.mtc.finalhealth.PatientServiceImpl;
+import edu.mtc.finalhealth.service.PatientServiceImpl;
 import edu.mtc.finalhealth.entity.Patient;
 import edu.mtc.finalhealth.exceptions.ConflictException;
 import edu.mtc.finalhealth.exceptions.NotFoundException;
 import edu.mtc.finalhealth.repository.EncounterRepository;
 import edu.mtc.finalhealth.repository.PatientRepository;
 import java.util.Optional;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -28,14 +29,20 @@ class PatientServiceImplTest {
   private EncounterRepository encounterRepository;
 
   private Patient patient;
+  private AutoCloseable closeable;
 
   @BeforeEach
   void setUp() {
-    MockitoAnnotations.openMocks(this);
+    closeable = MockitoAnnotations.openMocks(this);
 
     patient = new Patient();
     patient.setId(1L);
     patient.setEmail("test@email.com");
+  }
+
+  @AfterEach
+  void tearDown() throws Exception {
+    closeable.close();
   }
 
   @Test
@@ -58,6 +65,7 @@ class PatientServiceImplTest {
         () -> patientService.getPatientById(1L)
     );
   }
+
   @Test
   void createPatient_whenValid_thenReturnPatient() {
     when(patientRepository.existsByEmail(patient.getEmail()))
@@ -69,6 +77,7 @@ class PatientServiceImplTest {
 
     assertEquals(patient, result);
   }
+
   @Test
   void createPatient_whenEmailAlreadyExists_thenThrowConflict() {
     when(patientRepository.existsByEmail(patient.getEmail()))
@@ -79,6 +88,7 @@ class PatientServiceImplTest {
         () -> patientService.createPatient(patient)
     );
   }
+
   @Test
   void updatePatient_whenValid_thenReturnUpdatedPatient() {
     when(patientRepository.findById(1L))
@@ -92,6 +102,7 @@ class PatientServiceImplTest {
 
     assertEquals(patient, result);
   }
+
   @Test
   void updatePatient_whenEmailBelongsToAnotherPatient_thenThrowConflict() {
     when(patientRepository.findById(1L))
@@ -104,6 +115,7 @@ class PatientServiceImplTest {
         () -> patientService.updatePatient(1L, patient)
     );
   }
+
   @Test
   void deletePatient_whenNoEncounters_thenDeletePatient() {
     when(patientRepository.findById(1L))

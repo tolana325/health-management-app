@@ -1,4 +1,4 @@
-package edu.mtc.finalhealth;
+package edu.mtc.finalhealth.service;
 
 import edu.mtc.finalhealth.entity.Patient;
 import edu.mtc.finalhealth.exceptions.ConflictException;
@@ -9,6 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
+/**
+ * Implementation of patient-related business logic.
+ */
 
 @Service
 public class PatientServiceImpl implements PatientService {
@@ -56,8 +60,7 @@ public class PatientServiceImpl implements PatientService {
   public Patient updatePatient(Long id, Patient patient) {
     Patient existingPatient = getPatientById(id);
 
-    boolean emailExists =
-        patientRepository.existsByEmailAndIdNot(patient.getEmail(), id);
+    boolean emailExists = patientRepository.existsByEmailAndIdNot(patient.getEmail(), id);
     if (emailExists) {
       throw new ConflictException("Email already in use");
     }

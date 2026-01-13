@@ -1,13 +1,19 @@
 package edu.mtc.finalhealth.controller;
 
 import edu.mtc.finalhealth.entity.Patient;
-import edu.mtc.finalhealth.PatientServiceImpl;
+import edu.mtc.finalhealth.service.PatientServiceImpl;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
+/**
+ * REST controller responsible for managing patient-related operations. Provides endpoints for
+ * creating, retrieving, updating, and deleting patients.
+ */
+
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/patients")
@@ -17,8 +23,7 @@ public class PatientController {
   private PatientServiceImpl patientService;
 
   /**
-   * GET /patients
-   * Returns all patients.
+   * GET /patients Returns all patients.
    */
   @GetMapping
   public List<Patient> getAllPatients() {
@@ -26,8 +31,7 @@ public class PatientController {
   }
 
   /**
-   * GET /patients/{id}
-   * Returns a patient by id.
+   * GET /patients/{id} Returns a patient by id.
    */
   @GetMapping("/{id}")
   public Patient getPatientById(@PathVariable Long id) {
@@ -35,29 +39,24 @@ public class PatientController {
   }
 
   /**
-   * POST /patients
-   * Creates a new patient.
+   * POST /patients Creates a new patient.
    */
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
   public Patient createPatient(@Valid @RequestBody Patient patient) {
     return patientService.createPatient(patient);
   }
+
   /**
-   * PUT /patients/{id}
-   * Updates an existing patient.
+   * PUT /patients/{id} Updates an existing patient.
    */
   @PutMapping("/{id}")
-  public Patient updatePatient(
-      @PathVariable Long id,
-      @Valid @RequestBody Patient patient
-  ) {
+  public Patient updatePatient(@PathVariable Long id, @Valid @RequestBody Patient patient) {
     return patientService.updatePatient(id, patient);
   }
 
   /**
-   * DELETE /patients/{id}
-   * Deletes a patient if no encounters exist.
+   * DELETE /patients/{id} Deletes a patient if no encounters exist.
    */
   @DeleteMapping("/{id}")
   @ResponseStatus(HttpStatus.NO_CONTENT)

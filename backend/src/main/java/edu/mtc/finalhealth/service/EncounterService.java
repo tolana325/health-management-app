@@ -1,7 +1,11 @@
-package edu.mtc.finalhealth;
+package edu.mtc.finalhealth.service;
 
 import edu.mtc.finalhealth.entity.Encounter;
 import java.util.List;
+
+/**
+ * Defines business operations for managing encounters.
+ */
 
 public interface EncounterService {
 

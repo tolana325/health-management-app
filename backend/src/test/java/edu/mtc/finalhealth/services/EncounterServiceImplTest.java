@@ -1,6 +1,6 @@
 package edu.mtc.finalhealth.services;
 
-import edu.mtc.finalhealth.EncounterServiceImpl;
+import edu.mtc.finalhealth.service.EncounterServiceImpl;
 import edu.mtc.finalhealth.entity.Encounter;
 import edu.mtc.finalhealth.entity.Patient;
 import edu.mtc.finalhealth.exceptions.NotFoundException;

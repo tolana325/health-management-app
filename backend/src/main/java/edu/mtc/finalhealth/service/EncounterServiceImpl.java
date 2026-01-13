@@ -1,4 +1,4 @@
-package edu.mtc.finalhealth;
+package edu.mtc.finalhealth.service;
 
 import edu.mtc.finalhealth.entity.Encounter;
 import edu.mtc.finalhealth.entity.Patient;
@@ -11,6 +11,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import org.springframework.web.server.ResponseStatusException;
+
+/**
+ * Implementation of encounter-related business logic.
+ */
 
 @Service
 public class EncounterServiceImpl implements EncounterService {
@@ -41,15 +45,12 @@ public class EncounterServiceImpl implements EncounterService {
         .orElseThrow(() -> new NotFoundException("Patient not found with id: " + patientId));
     return encounterRepository.findByPatient(patient);
   }
+
   @Override
   public Encounter getEncounterById(Long patientId, Long encounterId) {
-    return encounterRepository
-        .findById(encounterId)
-        .filter(e -> e.getPatient().getId().equals(patientId))
-        .orElseThrow(() -> new ResponseStatusException(
-            HttpStatus.NOT_FOUND,
-            "Encounter not found"
-        ));
+    return encounterRepository.findById(encounterId)
+        .filter(e -> e.getPatient().getId().equals(patientId)).orElseThrow(
+            () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Encounter not found"));
   }
 
   /**

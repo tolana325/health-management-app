@@ -222,6 +222,7 @@ public class Patient {
     this.height = patient.height;
     this.weight = patient.weight;
     this.insurance = patient.insurance;
-    this.gender = patient.gender;}
+    this.gender = patient.gender;
+  }
 
 }

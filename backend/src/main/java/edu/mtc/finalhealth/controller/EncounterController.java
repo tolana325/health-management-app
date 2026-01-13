@@ -1,13 +1,19 @@
 package edu.mtc.finalhealth.controller;
 
 import edu.mtc.finalhealth.entity.Encounter;
-import edu.mtc.finalhealth.EncounterServiceImpl;
+import edu.mtc.finalhealth.service.EncounterServiceImpl;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
+/**
+ * REST controller responsible for managing encounter-related operations. Provides endpoints for
+ * creating and retrieving patient encounters.
+ */
+
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/patients/{patientId}/encounters")
@@ -27,10 +33,11 @@ public class EncounterController {
   @ResponseStatus(HttpStatus.CREATED)
   public Encounter createEncounter(
       @PathVariable Long patientId,
-     @Valid @RequestBody Encounter encounter
+      @Valid @RequestBody Encounter encounter
   ) {
     return encounterService.createEncounter(patientId, encounter);
   }
+
   @PutMapping("/{encounterId}")
   public Encounter updateEncounter(
       @PathVariable Long patientId,
@@ -50,6 +57,13 @@ public class EncounterController {
   public List<Encounter> getEncountersByPatient(@PathVariable Long patientId) {
     return encounterService.getEncountersByPatient(patientId);
   }
+
+  /**
+   * Retrieves an encounter by its unique identifier.
+   *
+   * @return the requested encounter
+   */
+
   @GetMapping("/{encounterId}")
   public Encounter getEncounterById(
       @PathVariable Long patientId,
