@@ -41,6 +41,11 @@ public class PatientServiceImpl implements PatientService {
    */
   @Override
   public Patient createPatient(Patient patient) {
+
+    if (patientRepository.existsByEmail(patient.getEmail())) {
+      throw new ConflictException("Email already in use");
+    }
+
     return patientRepository.save(patient);
   }
 
