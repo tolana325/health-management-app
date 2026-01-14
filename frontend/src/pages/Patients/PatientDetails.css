@@ -71,6 +71,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px 24px;
+  text-align: left;
 }
 
 .patient-info-row {

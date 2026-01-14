@@ -13,7 +13,7 @@ const CreatePatient = () => {
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
-    ssn: "",
+    SSN: "",
     email: "",
     street: "",
     city: "",

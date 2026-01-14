@@ -1,0 +1,86 @@
+/* Page layout */
+.encounter-details-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Title */
+.details-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #1f2933;
+  margin-bottom: 32px;
+  padding: 0 12px;
+  text-align: left;
+}
+
+/* Card */
+.details-card {
+  background-color: #ffffff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Grid — 4 columns */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 100px;
+}
+
+/* Row — INLINE */
+.details-row {
+  display: flex;
+  align-items: baseline;
+  font-size: 14px;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+/* Label */
+.details-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2933;
+  margin-right: 8px;
+}
+
+/* Value */
+.details-value {
+ color: #4b5563;
+}
+
+/* Make long text wider */
+.details-row.wide {
+  grid-column: span 2;
+  white-space: normal;
+}
+
+/* Actions */
+.details-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+/* Back button — soft pink */
+.details-button.back {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  background-color: #f1dada;
+  color: #7a2e2e;
+}
+.details-back {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.details-button.back:hover {
+  background-color: #e6c5c5;
+}
