@@ -1,77 +1,110 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import { getAllPatients, deletePatient } from '../../services/patientService';
-import './PatientsList.css';
+import { getAllPatients, deletePatient } from "../../services/patientService";
+import "./PatientsList.css";
 
-
-
+/**
+ * PatientList component.
+ * Displays a list of patients and allows navigation
+ * to view, create, and delete patient records.
+ */
 const PatientList = () => {
   const [patients, setPatients] = useState([]);
   const [error, setError] = useState(null);
   const [deleteError, setDeleteError] = useState(null);
 
-
   const navigate = useNavigate();
 
+  /**
+   * Fetch all patients when the component loads.
+   */
   useEffect(() => {
     fetchPatients();
   }, []);
 
+  /**
+   * Retrieves patients from the backend service.
+   */
   const fetchPatients = async () => {
     try {
       const data = await getAllPatients();
       setPatients(data);
     } catch (err) {
-      setError('Unable to load patients');
+      setError("Unable to load patients");
     }
   };
-const handleDelete = async (id) => {
-  try {
-    setDeleteError(null);
-    await deletePatient(id);
-    setPatients((prev) => prev.filter((p) => p.id !== id));
-  } catch (err) {
-    setDeleteError('Cannot delete patient with existing encounters');
-  }
-};
-
+  
+  /**
+   * Deletes a patient by id.
+   * Updates state after successful deletion.
+   */
+  const handleDelete = async (id) => {
+    try {
+      setDeleteError(null);
+      await deletePatient(id);
+      setPatients((prev) => prev.filter((p) => p.id !== id));
+    } catch (err) {
+      setDeleteError("Cannot delete patient with existing encounters");
+    }
+  };
 
   return (
-    <div>
-      <h2>Patients</h2>
+    <div className="patients-page">
+      <div className="patients-header">
+        <h2 className="patients-title">Patients</h2>
 
-{deleteError && (
-  <p style={{ color: 'red' }}>
-    Cannot delete patient with existing encounters
-  </p>
-)}
+        <button
+          className="patients-create-button"
+          onClick={() => navigate("/patients/new")}
+        >
+          Create Patient
+        </button>
+      </div>
 
-<button onClick={() => navigate('/patients/new')}>
-  Create Patient
-</button>
-      {error && <p>{error}</p>}
+      {deleteError && (
+        <p className="patients-error">
+          Cannot delete patient with existing encounters
+        </p>
+      )}
 
-      {patients.length === 0 && !error && <p>No patients found.</p>}
+      {error && <p className="patients-error">{error}</p>}
 
-      <ul>
+      {patients.length === 0 && !error && (
+        <p className="patients-empty">No patients found.</p>
+      )}
+
+      <div className="patients-grid">
         {patients.map((patient) => (
-          <li key={patient.id}>
-            {patient.firstName} {patient.lastName} — Age: {patient.age}, Gender:{' '}
-            {patient.gender}
+          <div className="patient-card" key={patient.id}>
+            <div className="patient-main">
+              <div className="patient-name">
+                {patient.firstName} {patient.lastName}
+              </div>
 
-            <button
-              onClick={() => navigate(`/patients/${patient.id}`)}
-            >
-              View Details
-            </button>
-            <button onClick={() => handleDelete(patient.id)}>
-  Delete
-</button>
+              <div className="patient-info">Age: {patient.age}</div>
 
-          </li>
+              <div className="patient-info">Gender: {patient.gender}</div>
+            </div>
+
+            <div className="patient-actions">
+              <button
+                className="patient-button view"
+                onClick={() => navigate(`/patients/${patient.id}`)}
+              >
+                View
+              </button>
+
+              <button
+                className="patient-button delete"
+                onClick={() => handleDelete(patient.id)}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 };

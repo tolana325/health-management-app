@@ -1,0 +1,104 @@
+/* Page layout */
+.edit-patient-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Title */
+.edit-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #1f2933;
+  margin-bottom: 32px;
+  padding: 0 12px;
+  text-align: left;
+}
+
+/* Card */
+.edit-card {
+  background-color: #ffffff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Grid for fields — 3 columns */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 100px;
+}
+
+/* Form row */
+.form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label */
+.form-label {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #374151;
+  text-align: left;
+  text-transform: capitalize;
+}
+
+/* Input */
+.form-input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #5f7c8a;
+}
+
+/* Error */
+.form-error {
+  color: #9b3a3a;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Actions */
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+/* Buttons */
+.form-button {
+  padding: 10px 22px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Save — blue */
+.form-button.primary {
+  background-color: #5f7c8a;
+  color: #ffffff;
+}
+
+.form-button.primary:hover {
+  background-color: #516a76;
+}
+
+/* Cancel — soft pink */
+.form-button.secondary {
+  background-color: #f1dada;
+  color: #7a2e2e;
+}
+
+.form-button.secondary:hover {
+  background-color: #e6c5c5;
+}

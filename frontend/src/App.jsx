@@ -8,6 +8,7 @@ import EncounterDetails from './pages/Encounters/EncounterDetails';
 import CreateEncounter from './pages/Encounters/CreateEncounter';
 import EditEncounter from './pages/Encounters/EditEncounter';
 import NotFound from './components/NotFound';
+import "./App.css";
 
 
 const App = () => {

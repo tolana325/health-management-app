@@ -1,0 +1,112 @@
+/* Page layout */
+.patients-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.patients-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  margin-top: -200px;
+  padding: auto;
+}
+
+.patients-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #1f2933;
+  letter-spacing: 0.2px;
+}
+
+.patients-create-button {
+  background-color: #5f7c8a;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.patients-create-button:hover {
+  background-color: #516a76;
+}
+
+/* Messages */
+.patients-error {
+  color: #9b3a3a;
+  margin-bottom: 16px;
+}
+
+.patients-empty {
+  color: #6b7280;
+}
+
+/* Grid */
+.patients-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(260px, 1fr));
+  gap: 32px;
+  margin-top: 32px;
+}
+
+/* Card */
+.patient-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.patient-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1f2933;
+}
+
+.patient-info {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* Actions */
+.patient-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.patient-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.patient-button.view {
+  background-color: #e3ecef;
+  color: #2f3a45;
+}
+
+.patient-button.view:hover {
+  background-color: #d4e1e6;
+}
+
+.patient-button.delete {
+  background-color: #f1dada;
+  color: #7a2e2e;
+}
+
+.patient-button.delete:hover {
+  background-color: #e6c5c5;
+}

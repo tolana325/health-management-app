@@ -1,0 +1,138 @@
+/* Page */
+.patient-details-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.details-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #1f2933;
+}
+
+/* Buttons */
+.details-button {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+.details-button.primary:hover {
+  background-color: #516a76;
+}
+
+.details-button.primary {
+  background-color: #5f7c8a;
+  color: #ffffff;
+}
+
+.details-button.secondary {
+  background-color: #e3ecef;
+  color: #2f3a45;
+}
+.details-button.secondary:hover {
+  background-color: #d4e1e6;
+}
+
+.details-button.danger {
+  background-color: #f1dada;
+  color: #7a2e2e;
+}
+
+.details-button.danger:hover {
+  background-color: #e6c5c5;
+}
+
+/* Layout */
+.details-content {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+}
+
+/* Patient card */
+.patient-info-card {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.patient-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+}
+
+.patient-info-row {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.patient-info-row span {
+  font-weight: 600;
+  color: #1f2933;
+}
+
+/* Card actions */
+.patient-card-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Encounters */
+.encounters-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1f2933;
+}
+
+.encounters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.encounter-row {
+  background-color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Footer */
+.details-footer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+/* States */
+.details-error {
+  color: #9b3a3a;
+}
+
+.details-empty {
+  color: #6b7280;
+}
+/* Unified page titles */
+.patients-title,
+.details-title {
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
