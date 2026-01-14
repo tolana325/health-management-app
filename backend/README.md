@@ -1,7 +1,7 @@
 # Final Health Backend API
 
 This is my Spring Boot REST API for a healthcare application.
-The backend manages Patients and Encounters and provides REST endpointsto create, read, update, and delete data.
+The backend manages Patients and Encounters and provides REST endpoint create, read, update, and delete data.
 
 ---
 
@@ -188,9 +188,25 @@ No additional linting tools are required.
 Code formatting and inspections were handled using IntelliJ IDEA
 default Java inspections.
 
+---
+
 ## Code Documentation
 
 All service and controller classes include Javadoc comments
 describing their purpose and logic.
 
 This helps keep the code readable and easier to maintain.
+
+---
+
+## Code Quality and Linting
+
+The backend code follows standard Java and Spring Boot coding conventions.
+Code formatting and inspections were performed using IntelliJ IDEA.
+
+To lint and inspect the backend code:
+1. Open the backend project in IntelliJ IDEA.
+2. Use `Code → Reformat Code` to apply consistent formatting.
+3. Use `Code → Inspect Code` to run static code analysis and identify potential issues.
+
+All identified critical issues were reviewed and addressed.
