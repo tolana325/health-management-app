@@ -24,7 +24,7 @@ Main features:
 
 ---
 
-## Requirements
+## Prerequisites
 
 To run this backend, I used:
 
