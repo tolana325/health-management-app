@@ -13,7 +13,7 @@ const CreatePatient = () => {
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
-    SSN: "",
+    ssn: "",
     email: "",
     street: "",
     city: "",
@@ -101,6 +101,22 @@ const CreatePatient = () => {
     navigate("/patients");
   };
 
+  const fieldLabels = {
+  firstName: "First Name",
+  lastName: "Last Name",
+  ssn: "SSN",
+  email: "Email",
+  street: "Street",
+  city: "City",
+  state: "State",
+  zipCode: "Zip Code",
+  age: "Age",
+  height: "Height",
+  weight: "Weight",
+  insurance: "Insurance",
+  gender: "Gender",
+};
+
   return (
     <div className="edit-patient-page">
       <h2 className="edit-title">Create Patient</h2>
@@ -109,7 +125,7 @@ const CreatePatient = () => {
         <div className="form-grid">
           {Object.keys(form).map((key) => (
             <div className="form-row" key={key}>
-              <label className="form-label">{key}</label>
+              <label className="form-label">{fieldLabels[key]}</label>
 
               <input
                 className="form-input"
