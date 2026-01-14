@@ -30,11 +30,11 @@ const PatientList = () => {
     try {
       const data = await getAllPatients();
       setPatients(data);
-    } catch (err) {
+    } catch{
       setError("Unable to load patients");
     }
   };
-  
+
   /**
    * Deletes a patient by id.
    * Updates state after successful deletion.
@@ -44,7 +44,7 @@ const PatientList = () => {
       setDeleteError(null);
       await deletePatient(id);
       setPatients((prev) => prev.filter((p) => p.id !== id));
-    } catch (err) {
+    } catch{
       setDeleteError("Cannot delete patient with existing encounters");
     }
   };

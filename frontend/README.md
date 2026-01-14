@@ -36,8 +36,26 @@ Testing focuses on encounter validation logic only.
 
 To run tests, execute `npm run test`.
 
+Frontend unit test coverage was measured using Vitest.
+Encounter validation logic has 100% line coverage.
+
+
 ## Linting and Code Quality
-The frontend follows standard JavaScript and React coding conventions.
-Code formatting and inspections were performed using IDE tooling.
+
+ESLint is used in this project to perform static code analysis and help maintain consistent code quality across the frontend application.
+
+ESLint was installed and configured for a React-based project and integrated using an npm script.
+
+To install ESLint, run:
+
+`npm install --save-dev eslint`
+
+To run ESLint and analyze the codebase, use the following command:
+
+`npm run lint`
+
+This command checks all JavaScript and JSX files in the project and reports any syntax or code quality issues.
+
+
 
 

@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import {
   getEncounterById,
   updateEncounter,
-} from '../../services/encounterService';
+} from "../../services/encounterService";
 
 /**
  * EditEncounter page.
@@ -14,18 +14,18 @@ const EditEncounter = () => {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
-    notes: '',
-    visitCode: '',
-    provider: '',
-    billingCode: '',
-    icd10: '',
-    totalCost: '',
-    copay: '',
-    chiefComplaint: '',
-    pulse: '',
-    systolicPressure: '',
-    diastolicPressure: '',
-    date: '',
+    notes: "",
+    visitCode: "",
+    provider: "",
+    billingCode: "",
+    icd10: "",
+    totalCost: "",
+    copay: "",
+    chiefComplaint: "",
+    pulse: "",
+    systolicPressure: "",
+    diastolicPressure: "",
+    date: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -40,18 +40,18 @@ const EditEncounter = () => {
   const fetchEncounter = async () => {
     const data = await getEncounterById(patientId, encounterId);
     setForm({
-      notes: data.notes ?? '',
-      visitCode: data.visitCode ?? '',
-      provider: data.provider ?? '',
-      billingCode: data.billingCode ?? '',
-      icd10: data.icd10 ?? '',
-      totalCost: data.totalCost ?? '',
-      copay: data.copay ?? '',
-      chiefComplaint: data.chiefComplaint ?? '',
-      pulse: data.pulse ?? '',
-      systolicPressure: data.systolicPressure ?? '',
-      diastolicPressure: data.diastolicPressure ?? '',
-      date: data.date ?? '',
+      notes: data.notes ?? "",
+      visitCode: data.visitCode ?? "",
+      provider: data.provider ?? "",
+      billingCode: data.billingCode ?? "",
+      icd10: data.icd10 ?? "",
+      totalCost: data.totalCost ?? "",
+      copay: data.copay ?? "",
+      chiefComplaint: data.chiefComplaint ?? "",
+      pulse: data.pulse ?? "",
+      systolicPressure: data.systolicPressure ?? "",
+      diastolicPressure: data.diastolicPressure ?? "",
+      date: data.date ?? "",
     });
   };
 
@@ -70,47 +70,47 @@ const EditEncounter = () => {
     const newErrors = {};
 
     if (!/^[A-Z]\d[A-Z] \d[A-Z]\d$/.test(form.visitCode)) {
-      newErrors.visitCode = 'Invalid visit code format';
+      newErrors.visitCode = "Invalid visit code format";
     }
 
     if (!form.provider.trim()) {
-      newErrors.provider = 'Provider is required';
+      newErrors.provider = "Provider is required";
     }
 
     if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(form.billingCode)) {
-      newErrors.billingCode = 'Invalid billing code format';
+      newErrors.billingCode = "Invalid billing code format";
     }
 
     if (!/^[A-Z]\d{2}$/.test(form.icd10)) {
-      newErrors.icd10 = 'Invalid ICD-10 code';
+      newErrors.icd10 = "Invalid ICD-10 code";
     }
 
-    if (form.totalCost === '' || isNaN(form.totalCost)) {
-      newErrors.totalCost = 'Total cost must be a number';
+    if (form.totalCost === "" || isNaN(form.totalCost)) {
+      newErrors.totalCost = "Total cost must be a number";
     }
 
-    if (form.copay === '' || isNaN(form.copay)) {
-      newErrors.copay = 'Copay must be a number';
+    if (form.copay === "" || isNaN(form.copay)) {
+      newErrors.copay = "Copay must be a number";
     }
 
     if (!form.chiefComplaint.trim()) {
-      newErrors.chiefComplaint = 'Chief complaint is required';
+      newErrors.chiefComplaint = "Chief complaint is required";
     }
 
     if (form.pulse && isNaN(form.pulse)) {
-      newErrors.pulse = 'Pulse must be a number';
+      newErrors.pulse = "Pulse must be a number";
     }
 
     if (form.systolicPressure && isNaN(form.systolicPressure)) {
-      newErrors.systolicPressure = 'Systolic pressure must be a number';
+      newErrors.systolicPressure = "Systolic pressure must be a number";
     }
 
     if (form.diastolicPressure && isNaN(form.diastolicPressure)) {
-      newErrors.diastolicPressure = 'Diastolic pressure must be a number';
+      newErrors.diastolicPressure = "Diastolic pressure must be a number";
     }
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(form.date)) {
-      newErrors.date = 'Date must be YYYY-MM-DD';
+      newErrors.date = "Date must be YYYY-MM-DD";
     }
 
     return newErrors;
@@ -160,9 +160,7 @@ const EditEncounter = () => {
                 onChange={handleChange}
               />
 
-              {errors[key] && (
-                <span className="form-error">{errors[key]}</span>
-              )}
+              {errors[key] && <span className="form-error">{errors[key]}</span>}
             </div>
           ))}
         </div>

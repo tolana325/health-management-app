@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { createEncounter } from "../../services/encounterService";
-
+/**
+ * CreateEncounter page.
+ * Allows creating a new encounter.
+ */
 const CreateEncounter = () => {
   const { patientId } = useParams();
   const navigate = useNavigate();
@@ -22,6 +25,10 @@ const CreateEncounter = () => {
   });
 
   const [errors, setErrors] = useState({});
+
+  /**
+   * Validate encounter form fields.
+   */
   const validateEncounter = () => {
     const newErrors = {};
     const isBlank = (v) => !v || v.trim() === "";
@@ -73,11 +80,17 @@ const CreateEncounter = () => {
     return newErrors;
   };
 
+  /**
+   * Handle input change.
+   */
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
-
+  
+  /**
+   * Submit new encounter data.
+   */
   const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validateEncounter();

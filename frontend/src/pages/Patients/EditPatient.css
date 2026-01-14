@@ -23,7 +23,7 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
 }
 
-/* Grid for fields — 3 columns */
+/* Grid for fields */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -83,7 +83,7 @@
   font-size: 14px;
 }
 
-/* Save — blue */
+/* Save */
 .form-button.primary {
   background-color: #5f7c8a;
   color: #ffffff;
@@ -93,7 +93,7 @@
   background-color: #516a76;
 }
 
-/* Cancel — soft pink */
+/* Cancel */
 .form-button.secondary {
   background-color: #f1dada;
   color: #7a2e2e;

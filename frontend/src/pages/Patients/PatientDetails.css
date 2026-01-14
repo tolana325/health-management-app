@@ -130,10 +130,4 @@
 .details-empty {
   color: #6b7280;
 }
-/* Unified page titles */
-.patients-title,
-.details-title {
-  margin: 0;
-  padding: 0;
-  line-height: 1.2;
-}
+

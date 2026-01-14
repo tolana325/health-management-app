@@ -55,7 +55,6 @@ const PatientDetails = () => {
 
   return (
     <div className="patient-details-page">
-      {/* HEADER */}
       <div className="details-header">
         <h2 className="details-title">Patient Details</h2>
 
@@ -67,9 +66,7 @@ const PatientDetails = () => {
         </button>
       </div>
 
-      {/* MAIN CONTENT */}
       <div className="details-content">
-        {/* LEFT: PATIENT CARD */}
         <div className="patient-info-card">
           <div className="patient-info-grid">
             <div className="patient-info-row">
@@ -106,7 +103,6 @@ const PatientDetails = () => {
             </div>
           </div>
 
-          {/* EDIT BUTTON INSIDE CARD */}
           <div className="patient-card-actions">
             <button
               className="details-button secondary"
@@ -117,7 +113,6 @@ const PatientDetails = () => {
           </div>
         </div>
 
-        {/* RIGHT: ENCOUNTERS */}
         <div>
           <h3 className="encounters-title">Encounters</h3>
 
@@ -149,7 +144,6 @@ const PatientDetails = () => {
         </div>
       </div>
 
-      {/* FOOTER */}
       <div className="details-footer">
         <button
           className="details-button danger"

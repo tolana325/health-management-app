@@ -23,14 +23,14 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
 }
 
-/* Grid — 4 columns */
+/* Grid */
 .details-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px 100px;
 }
 
-/* Row — INLINE */
+/* Row */
 .details-row {
   display: flex;
   align-items: baseline;
@@ -49,7 +49,7 @@
 
 /* Value */
 .details-value {
- color: #4b5563;
+  color: #4b5563;
 }
 
 /* Make long text wider */
@@ -65,7 +65,7 @@
   margin-top: 36px;
 }
 
-/* Back button — soft pink */
+/* Back button */
 .details-button.back {
   padding: 10px 16px;
   border-radius: 6px;
