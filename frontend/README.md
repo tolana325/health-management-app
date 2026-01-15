@@ -26,6 +26,44 @@ The application allows users to:
 ## Running the Application
 Run `npm run dev` and open http://localhost:5173 in the browser.
 
+## External Dependencies
+
+This project relies on the following external dependencies:
+
+React
+https://react.dev
+
+Used to build the user interface.
+
+Vite
+https://vitejs.dev
+
+Used as the frontend build tool and development server.
+
+Vitest
+https://vitest.dev
+
+Used for frontend unit testing and coverage reporting.
+
+ESLint
+https://eslint.org
+
+Used for static code analysis and linting.
+
+## Usage
+
+This application is used to manage patients and their encounters through a web interface.
+
+After starting the backend and frontend servers, users can:
+
+view the list of patients
+
+create and edit patient records
+
+create, view, edit, and delete encounters associated with patients
+
+The application is accessed in a browser and interacts with the backend API to perform all operations.
+
 ## Validation
 Encounter form validation logic is implemented in a single reusable function
 located in src/utils/encounterValidation.js.

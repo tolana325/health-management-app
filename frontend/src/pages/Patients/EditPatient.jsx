@@ -61,17 +61,25 @@ const EditPatient = () => {
     if (isBlank(form.street)) newErrors.street = "Street is required";
     if (isBlank(form.city)) newErrors.city = "City is required";
 
-    if (!/^[A-Z]{2}$/.test(form.state)) {
-      newErrors.state = "Use 2-letter state code";
+    if (!/^[A-Z]{2}$/.test(form.state.trim())) {
+      newErrors.state = "State must be a 2-letter code";
     }
 
     if (!/^\d{5}(-\d{4})?$/.test(form.zipCode)) {
-      newErrors.zipCode = "Invalid zip code";
+      newErrors.zipCode = "Invalid zip code format";
     }
 
-    if (isNaN(form.age)) newErrors.age = "Age must be a number";
-    if (isNaN(form.height)) newErrors.height = "Height must be a number";
-    if (isNaN(form.weight)) newErrors.weight = "Weight must be a number";
+    if (isNaN(form.age) || Number(form.age) < 0) {
+      newErrors.age = "Age must be a positive number";
+    }
+
+    if (isNaN(form.height) || Number(form.height) < 0) {
+      newErrors.height = "Height must be a positive number";
+    }
+
+    if (isNaN(form.weight) || Number(form.weight) < 0) {
+      newErrors.weight = "Weight must be a positive number";
+    }
 
     if (isBlank(form.insurance)) newErrors.insurance = "Insurance is required";
 

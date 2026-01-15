@@ -126,8 +126,8 @@ const PatientDetails = () => {
             {encounters.map((encounter) => (
               <div className="encounter-row" key={encounter.id}>
                 <span>
-                  {encounter.visitCode} — {encounter.provider} —{" "}
-                  {encounter.date}
+                  ID: {encounter.id} — {encounter.visitCode} —{" "}
+                  {encounter.provider} — {encounter.date}
                 </span>
 
                 <button

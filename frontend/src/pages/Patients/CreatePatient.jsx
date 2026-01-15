@@ -47,9 +47,10 @@ const CreatePatient = () => {
     }
 
     if (isBlank(form.street)) newErrors.street = "Street is required";
+    
     if (isBlank(form.city)) newErrors.city = "City is required";
 
-    if (!/^[A-Z]{2}$/.test(form.state)) {
+    if (!/^[A-Z]{2}$/.test(form.state.trim())) {
       newErrors.state = "State must be a 2-letter code";
     }
 
@@ -57,9 +58,17 @@ const CreatePatient = () => {
       newErrors.zipCode = "Invalid zip code format";
     }
 
-    if (isNaN(form.age)) newErrors.age = "Age must be a number";
-    if (isNaN(form.height)) newErrors.height = "Height must be a number";
-    if (isNaN(form.weight)) newErrors.weight = "Weight must be a number";
+    if (isNaN(form.age) || Number(form.age) < 0) {
+      newErrors.age = "Age must be a positive number";
+    }
+
+    if (isNaN(form.height) || Number(form.height) < 0) {
+      newErrors.height = "Height must be a positive number";
+    }
+
+    if (isNaN(form.weight) || Number(form.weight) < 0) {
+      newErrors.weight = "Weight must be a positive number";
+    }
 
     if (isBlank(form.insurance)) {
       newErrors.insurance = "Insurance is required";
@@ -102,20 +111,20 @@ const CreatePatient = () => {
   };
 
   const fieldLabels = {
-  firstName: "First Name",
-  lastName: "Last Name",
-  ssn: "SSN",
-  email: "Email",
-  street: "Street",
-  city: "City",
-  state: "State",
-  zipCode: "Zip Code",
-  age: "Age",
-  height: "Height",
-  weight: "Weight",
-  insurance: "Insurance",
-  gender: "Gender",
-};
+    firstName: "First Name",
+    lastName: "Last Name",
+    ssn: "SSN",
+    email: "Email",
+    street: "Street",
+    city: "City",
+    state: "State",
+    zipCode: "Zip Code",
+    age: "Age",
+    height: "Height",
+    weight: "Weight",
+    insurance: "Insurance",
+    gender: "Gender",
+  };
 
   return (
     <div className="edit-patient-page">

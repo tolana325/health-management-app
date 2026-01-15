@@ -56,6 +56,11 @@ const EncounterDetails = () => {
             <span className="details-value">{encounter.id}</span>
           </div>
 
+          <div className="details-row wide">
+            <span className="details-label">Notes:</span>
+            <span className="details-value">{encounter.notes}</span>
+          </div>
+
           <div className="details-row">
             <span className="details-label">Visit Code:</span>
             <span className="details-value">{encounter.visitCode}</span>

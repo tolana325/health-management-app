@@ -16,6 +16,47 @@ export function validateEncounter(data) {
   if (!data.date) {
     errors.date = "Date is required";
   }
+  if (
+    data.totalCost === "" ||
+    data.totalCost === undefined ||
+    isNaN(data.totalCost) ||
+    Number(data.totalCost) < 0
+  ) {
+    errors.totalCost = "Total cost must be a number";
+  }
+
+  if (
+    data.copay === "" ||
+    data.copay === undefined ||
+    isNaN(data.copay) ||
+    Number(data.copay) < 0
+  ) {
+    errors.copay = "Copay must be a number";
+  }
+
+  if (
+    data.pulse !== "" &&
+    data.pulse !== undefined &&
+    (isNaN(data.pulse) || Number(data.pulse) < 0)
+  ) {
+    errors.pulse = "Pulse must be a number";
+  }
+
+  if (
+    data.systolicPressure !== "" &&
+    data.systolicPressure !== undefined &&
+    (isNaN(data.systolicPressure) || Number(data.systolicPressure) < 0)
+  ) {
+    errors.systolicPressure = "Systolic pressure must be a number";
+  }
+
+  if (
+    data.diastolicPressure !== "" &&
+    data.diastolicPressure !== undefined &&
+    (isNaN(data.diastolicPressure) || Number(data.diastolicPressure) < 0)
+  ) {
+    errors.diastolicPressure = "Diastolic pressure must be a number";
+  }
 
   return errors;
 }

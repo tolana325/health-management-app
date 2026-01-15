@@ -4,6 +4,8 @@ import {
   getEncounterById,
   updateEncounter,
 } from "../../services/encounterService";
+import { validateEncounter } from "../../utils/encounterValidation";
+
 
 /**
  * EditEncounter page.
@@ -64,68 +66,15 @@ const EditEncounter = () => {
   };
 
   /**
-   * Validate encounter form.
-   */
-  const validate = () => {
-    const newErrors = {};
-
-    if (!/^[A-Z]\d[A-Z] \d[A-Z]\d$/.test(form.visitCode)) {
-      newErrors.visitCode = "Invalid visit code format";
-    }
-
-    if (!form.provider.trim()) {
-      newErrors.provider = "Provider is required";
-    }
-
-    if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(form.billingCode)) {
-      newErrors.billingCode = "Invalid billing code format";
-    }
-
-    if (!/^[A-Z]\d{2}$/.test(form.icd10)) {
-      newErrors.icd10 = "Invalid ICD-10 code";
-    }
-
-    if (form.totalCost === "" || isNaN(form.totalCost)) {
-      newErrors.totalCost = "Total cost must be a number";
-    }
-
-    if (form.copay === "" || isNaN(form.copay)) {
-      newErrors.copay = "Copay must be a number";
-    }
-
-    if (!form.chiefComplaint.trim()) {
-      newErrors.chiefComplaint = "Chief complaint is required";
-    }
-
-    if (form.pulse && isNaN(form.pulse)) {
-      newErrors.pulse = "Pulse must be a number";
-    }
-
-    if (form.systolicPressure && isNaN(form.systolicPressure)) {
-      newErrors.systolicPressure = "Systolic pressure must be a number";
-    }
-
-    if (form.diastolicPressure && isNaN(form.diastolicPressure)) {
-      newErrors.diastolicPressure = "Diastolic pressure must be a number";
-    }
-
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(form.date)) {
-      newErrors.date = "Date must be YYYY-MM-DD";
-    }
-
-    return newErrors;
-  };
-
-  /**
    * Submit updated encounter.
    */
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const validationErrors = validate();
-    setErrors(validationErrors);
+    const validationErrors = validateEncounter(form);
+setErrors(validationErrors);
+if (Object.keys(validationErrors).length > 0) return;
 
-    if (Object.keys(validationErrors).length > 0) return;
 
     await updateEncounter(patientId, encounterId, {
       ...form,
