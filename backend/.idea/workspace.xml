@@ -10,16 +10,12 @@
     <list default="true" id="d4529911-a93f-4658-81a4-3357700b0178" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.log" beforeDir="false" afterPath="$PROJECT_DIR$/app.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/controller/EncounterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/controller/EncounterController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/controller/PatientController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/controller/PatientController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/entity/Patient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/entity/Patient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/exceptions/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/exceptions/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/exceptions/ServiceUnavailableExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/exceptions/ServiceUnavailableExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/service/EncounterServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/mtc/finalhealth/service/EncounterServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../frontend/eslint.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/eslint.config.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/main.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/main.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/utils/encounterValidation.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/utils/encounterValidation.test.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,6 +80,7 @@
     "JUnit.PatientServiceImplTest.updatePatient_whenEmailBelongsToAnotherPatient_thenThrowConflict.executor": "Run",
     "JUnit.PatientServiceImplTest.updatePatient_whenPatientNotFound_thenThrowNotFound.executor": "Run",
     "JUnit.PatientServiceImplTest.updatePatient_whenValid_thenReturnUpdatedPatient.executor": "Run",
+    "JUnit.edu.mtc.finalhealth.services in final-health-backend.executor": "Coverage",
     "JUnit.edu.mtc.finalhealth.services.executor": "Run",
     "Maven.final-health-backend [clean].executor": "Run",
     "Maven.final-health-backend [test].executor": "Run",
@@ -106,7 +103,7 @@
       <recent name="C:\Users\Student\Desktop\code\module7\final-health-project\backend" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.AppRunner">
+  <component name="RunManager" selected="JUnit.services in final-health-backend">
     <configuration name="AppRunner" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="edu.mtc.finalhealth.AppRunner" />
       <module name="final-health-backend" />
@@ -120,26 +117,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="EncounterServiceImplTest" type="JUnit" factoryName="JUnit" activateToolWindowBeforeRun="false" temporary="true" nameIsGenerated="true" printAsyncStackTraceForExceptions="false">
-      <module name="final-health-backend" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="edu.mtc.finalhealth.services.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="edu.mtc.finalhealth.services" />
-      <option name="MAIN_CLASS_NAME" value="edu.mtc.finalhealth.services.EncounterServiceImplTest" />
-      <option name="METHOD_NAME" value="" />
-      <option name="TEST_OBJECT" value="class" />
-      <option name="TEST_SEARCH_SCOPE">
-        <value defaultName="wholeProject" />
-      </option>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="PatientControllerIT" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="PatientControllerIT.getAllPatients_then200" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="final-health-backend" />
       <extension name="coverage">
         <pattern>
@@ -149,29 +127,21 @@
       </extension>
       <option name="PACKAGE_NAME" value="edu.mtc.finalhealth.controllers" />
       <option name="MAIN_CLASS_NAME" value="edu.mtc.finalhealth.controllers.PatientControllerIT" />
-      <option name="METHOD_NAME" value="" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="PatientServiceImplTest.getPatientById_whenExists_thenReturnPatient" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="final-health-backend" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="edu.mtc.finalhealth.services.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="edu.mtc.finalhealth.services" />
-      <option name="MAIN_CLASS_NAME" value="edu.mtc.finalhealth.services.PatientServiceImplTest" />
-      <option name="METHOD_NAME" value="getPatientById_whenExists_thenReturnPatient" />
+      <option name="METHOD_NAME" value="getAllPatients_then200" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="edu.mtc.finalhealth.services" type="JUnit" factoryName="JUnit" temporary="true">
+    <configuration name="controllers in final-health-backend" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="final-health-backend" />
+      <option name="TEST_OBJECT" value="directory" />
+      <dir value="$PROJECT_DIR$/src/test/java/edu/mtc/finalhealth/controllers" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="edu.mtc.finalhealth.services in final-health-backend" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="final-health-backend" />
       <extension name="coverage">
         <pattern>
@@ -180,23 +150,26 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="edu.mtc.finalhealth.services" />
-      <option name="MAIN_CLASS_NAME" value="edu.mtc.finalhealth.services.PatientServiceImplTest" />
-      <option name="METHOD_NAME" value="" />
-      <option name="TEST_OBJECT" value="class" />
-      <option name="TEST_SEARCH_SCOPE">
-        <value defaultName="wholeProject" />
-      </option>
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="services in final-health-backend" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="final-health-backend" />
+      <option name="TEST_OBJECT" value="directory" />
+      <dir value="$PROJECT_DIR$/src/test/java/edu/mtc/finalhealth/services" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.services in final-health-backend" />
+        <item itemvalue="JUnit.controllers in final-health-backend" />
+        <item itemvalue="JUnit.PatientControllerIT.getAllPatients_then200" />
+        <item itemvalue="JUnit.edu.mtc.finalhealth.services in final-health-backend" />
         <item itemvalue="Application.AppRunner" />
-        <item itemvalue="JUnit.edu.mtc.finalhealth.services" />
-        <item itemvalue="JUnit.PatientControllerIT" />
-        <item itemvalue="JUnit.EncounterServiceImplTest" />
-        <item itemvalue="JUnit.PatientServiceImplTest.getPatientById_whenExists_thenReturnPatient" />
       </list>
     </recent_temporary>
   </component>
@@ -215,6 +188,9 @@
       <FILTER>edu.mtc.finalhealth.services.*</FILTER>
     </SUITE>
     <SUITE FILE_PATH="coverage/backend$edu_mtc_finalhealth_services.ic" NAME="edu.mtc.finalhealth.services Coverage Results" MODIFIED="1768400155438" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>edu.mtc.finalhealth.services.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/backend$edu_mtc_finalhealth_services_in_final_health_backend.ic" NAME="edu.mtc.finalhealth.services in final-health-backend Coverage Results" MODIFIED="1768515339440" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>edu.mtc.finalhealth.services.*</FILTER>
     </SUITE>
     <SUITE FILE_PATH="coverage/backend$PatientServiceImplTest_getPatientById_whenExists_thenReturnPatient.ic" NAME="PatientServiceImplTest.getPatientById_whenExists_thenReturnPatient Coverage Results" MODIFIED="1768342924624" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">

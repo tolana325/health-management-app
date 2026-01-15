@@ -68,6 +68,22 @@ class PatientControllerIT {
   }
 
   @Test
+  void getAllPatients_then200() throws Exception {
+    // create one patient so list is not empty
+    mockMvc.perform(post("/patients")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(
+                buildPatient("list@test.com", "444-11-3333"))))
+        .andExpect(status().isCreated());
+
+    mockMvc.perform(get("/patients"))
+        .andExpect(status().isOk())
+        .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+        .andExpect(jsonPath("$").isArray())
+        .andExpect(jsonPath("$.length()").value(org.hamcrest.Matchers.greaterThanOrEqualTo(1)));
+  }
+
+  @Test
   void getPatientById_then200() throws Exception {
     String response = mockMvc.perform(post("/patients")
             .contentType(MediaType.APPLICATION_JSON)

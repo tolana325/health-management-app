@@ -144,7 +144,7 @@ This data was manually created and is used for testing the API.
 
 ## Testing
 
-### Unit Tests
+### Unit Tests with Coverage
 
 Unit tests are located in:
 
@@ -152,11 +152,11 @@ src/test/java/edu/mtc/finalhealth/services
 
 To run unit tests with coverage in IntelliJ IDEA:
 
-- Right-click on the service test package
-- Select "Run Tests with Coverage"
+1. Open the backend project in IntelliJ IDEA.
+2. Right-click on the service test package.
+3. Select "Run Tests with Coverage".
 
 Service layer test coverage is above 80 percent.
-
 
 ---
 
