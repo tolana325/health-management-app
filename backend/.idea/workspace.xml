@@ -8,8 +8,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d4529911-a93f-4658-81a4-3357700b0178" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../frontend/eslint.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/eslint.config.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/package.json" afterDir="false" />
@@ -69,6 +67,7 @@
     "JUnit.EncounterServiceImplTest.updateEncounter_whenValid_thenReturnUpdatedEncounter.executor": "Run",
     "JUnit.PatientControllerIT.createPatient_then201.executor": "Run",
     "JUnit.PatientControllerIT.executor": "Coverage",
+    "JUnit.PatientControllerIT.getAllPatients_then200.executor": "Run",
     "JUnit.PatientServiceImplTest.createPatient_whenEmailAlreadyExists_thenThrowConflict.executor": "Run",
     "JUnit.PatientServiceImplTest.createPatient_whenValid_thenReturnPatient.executor": "Run",
     "JUnit.PatientServiceImplTest.deletePatient_whenHasEncounters_thenThrowConflict.executor": "Run",
@@ -80,8 +79,10 @@
     "JUnit.PatientServiceImplTest.updatePatient_whenEmailBelongsToAnotherPatient_thenThrowConflict.executor": "Run",
     "JUnit.PatientServiceImplTest.updatePatient_whenPatientNotFound_thenThrowNotFound.executor": "Run",
     "JUnit.PatientServiceImplTest.updatePatient_whenValid_thenReturnUpdatedPatient.executor": "Run",
+    "JUnit.controllers in final-health-backend.executor": "Coverage",
     "JUnit.edu.mtc.finalhealth.services in final-health-backend.executor": "Coverage",
     "JUnit.edu.mtc.finalhealth.services.executor": "Run",
+    "JUnit.services in final-health-backend.executor": "Coverage",
     "Maven.final-health-backend [clean].executor": "Run",
     "Maven.final-health-backend [test].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
@@ -193,6 +194,8 @@
     <SUITE FILE_PATH="coverage/backend$edu_mtc_finalhealth_services_in_final_health_backend.ic" NAME="edu.mtc.finalhealth.services in final-health-backend Coverage Results" MODIFIED="1768515339440" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>edu.mtc.finalhealth.services.*</FILTER>
     </SUITE>
+    <SUITE FILE_PATH="coverage/backend$controllers_in_final_health_backend.ic" NAME="controllers in final-health-backend Coverage Results" MODIFIED="1768515709295" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/backend$services_in_final_health_backend.ic" NAME="services in final-health-backend Coverage Results" MODIFIED="1768515775807" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/backend$PatientServiceImplTest_getPatientById_whenExists_thenReturnPatient.ic" NAME="PatientServiceImplTest.getPatientById_whenExists_thenReturnPatient Coverage Results" MODIFIED="1768342924624" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
       <FILTER>edu.mtc.finalhealth.services.*</FILTER>
     </SUITE>
