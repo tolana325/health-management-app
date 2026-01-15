@@ -92,7 +92,7 @@ const PatientList = () => {
                 className="patient-button view"
                 onClick={() => navigate(`/patients/${patient.id}`)}
               >
-                View
+                View Details
               </button>
 
               <button
