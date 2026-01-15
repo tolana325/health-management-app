@@ -25,7 +25,10 @@ public class PatientServiceImpl implements PatientService {
 
   /**
    * Returns all patients.
+   *
+   * @return list of patients
    */
+
   @Override
   public List<Patient> getAllPatients() {
     return patientRepository.findAll();
@@ -33,7 +36,11 @@ public class PatientServiceImpl implements PatientService {
 
   /**
    * Returns a patient by id.
+   *
+   * @param id patient id
+   * @return patient data
    */
+
   @Override
   public Patient getPatientById(Long id) {
     return patientRepository.findById(id)
@@ -42,7 +49,11 @@ public class PatientServiceImpl implements PatientService {
 
   /**
    * Creates a new patient.
+   *
+   * @param patient patient data
+   * @return created patient
    */
+
   @Override
   public Patient createPatient(Patient patient) {
 
@@ -55,7 +66,12 @@ public class PatientServiceImpl implements PatientService {
 
   /**
    * Updates an existing patient.
+   *
+   * @param id      patient id
+   * @param patient updated patient data
+   * @return updated patient
    */
+
   @Override
   public Patient updatePatient(Long id, Patient patient) {
     Patient existingPatient = getPatientById(id);
@@ -72,8 +88,11 @@ public class PatientServiceImpl implements PatientService {
 
 
   /**
-   * Deletes a patient if no encounters exist.
+   * Deletes a patient by id if no encounters exist.
+   *
+   * @param id patient id
    */
+
   @Override
   public void deletePatient(Long id) {
     Patient patient = getPatientById(id);

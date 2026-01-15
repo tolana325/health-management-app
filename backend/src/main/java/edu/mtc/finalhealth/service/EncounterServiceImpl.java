@@ -27,7 +27,12 @@ public class EncounterServiceImpl implements EncounterService {
 
   /**
    * Creates a new encounter for a patient.
+   *
+   * @param patientId patient id
+   * @param encounter encounter data
+   * @return created encounter
    */
+
   @Override
   public Encounter createEncounter(Long patientId, Encounter encounter) {
     Patient patient = patientRepository.findById(patientId)
@@ -38,13 +43,25 @@ public class EncounterServiceImpl implements EncounterService {
 
   /**
    * Returns all encounters for a patient.
+   *
+   * @param patientId patient id
+   * @return list of encounters
    */
+
   @Override
   public List<Encounter> getEncountersByPatient(Long patientId) {
     Patient patient = patientRepository.findById(patientId)
         .orElseThrow(() -> new NotFoundException("Patient not found with id: " + patientId));
     return encounterRepository.findByPatient(patient);
   }
+
+  /**
+   * Returns an encounter by id for a specific patient.
+   *
+   * @param patientId   patient id
+   * @param encounterId encounter id
+   * @return encounter data
+   */
 
   @Override
   public Encounter getEncounterById(Long patientId, Long encounterId) {
@@ -55,7 +72,13 @@ public class EncounterServiceImpl implements EncounterService {
 
   /**
    * Updates an existing encounter for a patient.
+   *
+   * @param patientId   patient id
+   * @param encounterId encounter id
+   * @param encounter   updated encounter data
+   * @return updated encounter
    */
+
   @Override
   public Encounter updateEncounter(Long patientId, Long encounterId, Encounter encounter) {
 

@@ -23,24 +23,35 @@ public class PatientController {
   private PatientServiceImpl patientService;
 
   /**
-   * GET /patients Returns all patients.
+   * Returns a list of all patients.
+   *
+   * @return list of patients
    */
+
   @GetMapping
   public List<Patient> getAllPatients() {
     return patientService.getAllPatients();
   }
 
   /**
-   * GET /patients/{id} Returns a patient by id.
+   * Returns a patient by id.
+   *
+   * @param id patient id
+   * @return patient data
    */
+
   @GetMapping("/{id}")
   public Patient getPatientById(@PathVariable Long id) {
     return patientService.getPatientById(id);
   }
 
   /**
-   * POST /patients Creates a new patient.
+   * Creates a new patient.
+   *
+   * @param patient patient data
+   * @return created patient
    */
+
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
   public Patient createPatient(@Valid @RequestBody Patient patient) {
@@ -48,16 +59,24 @@ public class PatientController {
   }
 
   /**
-   * PUT /patients/{id} Updates an existing patient.
+   * Updates an existing patient.
+   *
+   * @param id      patient id
+   * @param patient updated patient data
+   * @return updated patient
    */
+
   @PutMapping("/{id}")
   public Patient updatePatient(@PathVariable Long id, @Valid @RequestBody Patient patient) {
     return patientService.updatePatient(id, patient);
   }
 
   /**
-   * DELETE /patients/{id} Deletes a patient if no encounters exist.
+   * Deletes a patient by id if no encounters exist.
+   *
+   * @param id patient id
    */
+
   @DeleteMapping("/{id}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void deletePatient(@PathVariable Long id) {

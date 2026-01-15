@@ -1,7 +1,18 @@
 package edu.mtc.finalhealth.exceptions;
 
-public class ServiceUnavailableExceptionHandler extends RuntimeException {
-  public ServiceUnavailableExceptionHandler(String message) {
-    super(message);
+import org.springframework.dao.DataAccessException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class ServiceUnavailableExceptionHandler {
+
+  @ExceptionHandler(DataAccessException.class)
+  public ResponseEntity<String> handleDatabaseDown(DataAccessException ex) {
+    return ResponseEntity
+        .status(HttpStatus.SERVICE_UNAVAILABLE)
+        .body("Service unavailable: database is not running");
   }
 }

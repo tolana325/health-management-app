@@ -38,6 +38,15 @@ public class EncounterController {
     return encounterService.createEncounter(patientId, encounter);
   }
 
+  /**
+   * Updates an existing encounter for a patient.
+   *
+   * @param patientId   patient id
+   * @param encounterId encounter id
+   * @param encounter   updated encounter data
+   * @return updated encounter
+   */
+
   @PutMapping("/{encounterId}")
   public Encounter updateEncounter(
       @PathVariable Long patientId,
@@ -59,8 +68,10 @@ public class EncounterController {
   }
 
   /**
-   * Retrieves an encounter by its unique identifier.
+   * Retrieves an encounter by id for a specific patient.
    *
+   * @param patientId   patient id
+   * @param encounterId encounter id
    * @return the requested encounter
    */
 
