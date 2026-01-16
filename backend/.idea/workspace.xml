@@ -8,12 +8,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d4529911-a93f-4658-81a4-3357700b0178" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../frontend/eslint.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/eslint.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.log" beforeDir="false" afterPath="$PROJECT_DIR$/app.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/eslint.config.js" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/../frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/App.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/src/main.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/main.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/src/utils/encounterValidation.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/utils/encounterValidation.test.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,7 +81,7 @@
     "JUnit.controllers in final-health-backend.executor": "Coverage",
     "JUnit.edu.mtc.finalhealth.services in final-health-backend.executor": "Coverage",
     "JUnit.edu.mtc.finalhealth.services.executor": "Run",
-    "JUnit.services in final-health-backend.executor": "Coverage",
+    "JUnit.services in final-health-backend.executor": "Run",
     "Maven.final-health-backend [clean].executor": "Run",
     "Maven.final-health-backend [test].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
@@ -104,7 +103,7 @@
       <recent name="C:\Users\Student\Desktop\code\module7\final-health-project\backend" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.services in final-health-backend">
+  <component name="RunManager" selected="Application.AppRunner">
     <configuration name="AppRunner" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="edu.mtc.finalhealth.AppRunner" />
       <module name="final-health-backend" />
@@ -166,11 +165,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.AppRunner" />
         <item itemvalue="JUnit.services in final-health-backend" />
         <item itemvalue="JUnit.controllers in final-health-backend" />
         <item itemvalue="JUnit.PatientControllerIT.getAllPatients_then200" />
         <item itemvalue="JUnit.edu.mtc.finalhealth.services in final-health-backend" />
-        <item itemvalue="Application.AppRunner" />
       </list>
     </recent_temporary>
   </component>
