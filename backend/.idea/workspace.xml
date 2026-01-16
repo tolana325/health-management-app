@@ -9,10 +9,6 @@
   <component name="ChangeListManager">
     <list default="true" id="d4529911-a93f-4658-81a4-3357700b0178" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.log" beforeDir="false" afterPath="$PROJECT_DIR$/app.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/eslint.config.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/package.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,53 +47,53 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.AppRunner.executor": "Run",
-    "JUnit.EncounterControllerIT.executor": "Run",
-    "JUnit.EncounterServiceImplTest.createEncounter_whenPatientNotFound_thenThrowNotFound.executor": "Run",
-    "JUnit.EncounterServiceImplTest.createEncounter_whenValid_thenReturnEncounter.executor": "Run",
-    "JUnit.EncounterServiceImplTest.executor": "Coverage",
-    "JUnit.EncounterServiceImplTest.getEncounterById_whenEncounterNotFound_thenThrowNotFound.executor": "Run",
-    "JUnit.EncounterServiceImplTest.getEncounterById_whenExists_thenReturnEncounter.executor": "Run",
-    "JUnit.EncounterServiceImplTest.getEncountersByPatient_whenPatientExists_thenReturnList.executor": "Run",
-    "JUnit.EncounterServiceImplTest.getEncountersByPatient_whenPatientNotFound_thenThrowNotFound.executor": "Run",
-    "JUnit.EncounterServiceImplTest.updateEncounter_whenPatientMismatch_thenThrowConflict.executor": "Run",
-    "JUnit.EncounterServiceImplTest.updateEncounter_whenValid_thenReturnUpdatedEncounter.executor": "Run",
-    "JUnit.PatientControllerIT.createPatient_then201.executor": "Run",
-    "JUnit.PatientControllerIT.executor": "Coverage",
-    "JUnit.PatientControllerIT.getAllPatients_then200.executor": "Run",
-    "JUnit.PatientServiceImplTest.createPatient_whenEmailAlreadyExists_thenThrowConflict.executor": "Run",
-    "JUnit.PatientServiceImplTest.createPatient_whenValid_thenReturnPatient.executor": "Run",
-    "JUnit.PatientServiceImplTest.deletePatient_whenHasEncounters_thenThrowConflict.executor": "Run",
-    "JUnit.PatientServiceImplTest.deletePatient_whenNoEncounters_thenDeletePatient.executor": "Run",
-    "JUnit.PatientServiceImplTest.deletePatient_whenPatientNotFound_thenThrowNotFound.executor": "Run",
-    "JUnit.PatientServiceImplTest.executor": "Coverage",
-    "JUnit.PatientServiceImplTest.getPatientById_whenExists_thenReturnPatient.executor": "Run",
-    "JUnit.PatientServiceImplTest.getPatientById_whenNotFound_thenThrowException.executor": "Run",
-    "JUnit.PatientServiceImplTest.updatePatient_whenEmailBelongsToAnotherPatient_thenThrowConflict.executor": "Run",
-    "JUnit.PatientServiceImplTest.updatePatient_whenPatientNotFound_thenThrowNotFound.executor": "Run",
-    "JUnit.PatientServiceImplTest.updatePatient_whenValid_thenReturnUpdatedPatient.executor": "Run",
-    "JUnit.controllers in final-health-backend.executor": "Coverage",
-    "JUnit.edu.mtc.finalhealth.services in final-health-backend.executor": "Coverage",
-    "JUnit.edu.mtc.finalhealth.services.executor": "Run",
-    "JUnit.services in final-health-backend.executor": "Run",
-    "Maven.final-health-backend [clean].executor": "Run",
-    "Maven.final-health-backend [test].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "ToolWindow.Coverage.ShowToolbar": "false",
-    "git-widget-placeholder": "ana",
-    "last_opened_file_path": "C:/Users/Student/Desktop/code/module7/final-health-project/backend",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "database.data.csv.formats"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.AppRunner.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EncounterControllerIT.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EncounterServiceImplTest.createEncounter_whenPatientNotFound_thenThrowNotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EncounterServiceImplTest.createEncounter_whenValid_thenReturnEncounter.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EncounterServiceImplTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.EncounterServiceImplTest.getEncounterById_whenEncounterNotFound_thenThrowNotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EncounterServiceImplTest.getEncounterById_whenExists_thenReturnEncounter.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EncounterServiceImplTest.getEncountersByPatient_whenPatientExists_thenReturnList.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EncounterServiceImplTest.getEncountersByPatient_whenPatientNotFound_thenThrowNotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EncounterServiceImplTest.updateEncounter_whenPatientMismatch_thenThrowConflict.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EncounterServiceImplTest.updateEncounter_whenValid_thenReturnUpdatedEncounter.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientControllerIT.createPatient_then201.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientControllerIT.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.PatientControllerIT.getAllPatients_then200.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.createPatient_whenEmailAlreadyExists_thenThrowConflict.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.createPatient_whenValid_thenReturnPatient.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.deletePatient_whenHasEncounters_thenThrowConflict.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.deletePatient_whenNoEncounters_thenDeletePatient.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.deletePatient_whenPatientNotFound_thenThrowNotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.PatientServiceImplTest.getPatientById_whenExists_thenReturnPatient.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.getPatientById_whenNotFound_thenThrowException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.updatePatient_whenEmailBelongsToAnotherPatient_thenThrowConflict.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.updatePatient_whenPatientNotFound_thenThrowNotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.PatientServiceImplTest.updatePatient_whenValid_thenReturnUpdatedPatient.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.controllers in final-health-backend.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.edu.mtc.finalhealth.services in final-health-backend.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.edu.mtc.finalhealth.services.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.services in final-health-backend.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.final-health-backend [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.final-health-backend [test].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;ToolWindow.Coverage.ShowToolbar&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Student/Desktop/code/module7/final-health-project/backend&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;database.data.csv.formats&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Student\Desktop\code\module7\final-health-project\backend" />

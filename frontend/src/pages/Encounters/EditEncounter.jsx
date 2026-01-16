@@ -4,8 +4,7 @@ import {
   getEncounterById,
   updateEncounter,
 } from "../../services/encounterService";
-import { validateEncounter } from "../../utils/encounterValidation";
-
+import validateEncounter from '/src/utils/encounterValidation';
 
 /**
  * EditEncounter page.

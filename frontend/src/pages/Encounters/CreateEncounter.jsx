@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { createEncounter } from "../../services/encounterService";
-import { validateEncounter } from "../../utils/encounterValidation";
+import validateEncounter from '/src/utils/encounterValidation';
 
 /**
  * CreateEncounter page.
