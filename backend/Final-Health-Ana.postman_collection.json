@@ -1,507 +1,507 @@
 {
-	"info": {
-		"_postman_id": "60ecac98-42c7-4927-a5be-bc20c243916e",
-		"name": "Final-Health-Ana",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "47888209"
-	},
-	"item": [
-		{
-			"name": "Get all patients",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8080/patients",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "get patient by Id",
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
-			"request": {
-				"method": "GET",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/1",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"1"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "get non-existent patient 404",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8080/patients/7",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"7"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Create new patient",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\r\n        \"firstName\": \"Hulk\",\r\n\"lastName\": \"Hogan\",\r\n\"ssn\": \"123-45-6789\",\r\n\"email\": \"hulksnewemailaddress@wwf.com\",\r\n\"age\": 66,\r\n\"height\": 79,\r\n\"weight\": 299,\r\n\"insurance\": \"Self-Insured\",\r\n\"gender\": \"Male\",\r\n\"street\": \"8430 W Sunset Blvd\",\r\n\"city\": \"Los Angeles\",\r\n\"state\": \"CA\",\r\n\"postal\": \"90049\"\r\n    }",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "create patient with the used email 409",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\r\n      \"firstName\": \"Hulk\",\r\n\"lastName\": \"Hogan\",\r\n\"ssn\": \"123-45-6789\",\r\n\"email\": \"almost.done@pdf.com\",\r\n\"age\": 66,\r\n\"height\": 79,\r\n\"weight\": 299,\r\n\"insurance\": \"Self-Insured\",\r\n\"gender\": \"Male\",\r\n\"street\": \"8430 W Sunset Blvd\",\r\n\"city\": \"Los Angeles\",\r\n\"state\": \"CA\",\r\n\"postal\": \"90049\"\r\n    }",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Create patient with invalid data 400",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\r\n        \"firstName\": \"Test\",\r\n        \"lastName\": \"Api\",\r\n        \"ssn\": \"123-45-89\",\r\n        \"email\": \"test.api@pdfcom\",\r\n        \"street\": \"404 Burnout St\",\r\n        \"city\": \"Columbia\",\r\n        \"state\": \"SC\",\r\n        \"zipCode\": \"29201\",\r\n        \"age\": 33,\r\n        \"height\": 70,\r\n        \"weight\": 65,\r\n        \"insurance\": \"Self-Insured\",\r\n        \"gender\": \"Female\"\r\n    }",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "create encounter for the patient",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{      \r\n     \"notes\": \"Barely awake but still coding\",\r\n        \"visitCode\": \"N3W 4C3\",\r\n        \"provider\": \"New Hospital\",\r\n        \"billingCode\": \"123.456.789-00\",\r\n        \"icd10\": \"Z99\",\r\n        \"totalCost\": 110.0,\r\n        \"copay\": 20.0,\r\n        \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n        \"pulse\": 100,\r\n        \"systolic\": 130,\r\n        \"diastolic\": 85,\r\n        \"date\": \"2020-08-04\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/1/encounters",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"1",
-						"encounters"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "create encounter with an invalid data 400",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{      \r\n     \"notes\": \"Barely awake but still coding\",\r\n        \"visitCode\": \"N3W 443\",\r\n        \"provider\": \"New Hospital\",\r\n        \"billingCode\": \"123.456.789-00\",\r\n        \"icd10\": \"Z99\",\r\n        \"totalCost\": 110.0,\r\n        \"copay\": 20.0,\r\n        \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n        \"pulse\": 100,\r\n        \"systolic\": 130,\r\n        \"diastolic\": 85,\r\n        \"date\": \"2020/08-04\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/1/encounters",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"1",
-						"encounters"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Update patient",
-			"request": {
-				"method": "PUT",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\r\n       \"firstName\": \"Hulk\",\r\n\"lastName\": \"Hogan\",\r\n\"ssn\": \"123-45-6789\",\r\n\"email\": \"hulksnewemailaddress@wwf.com\",\r\n\"age\": 76,\r\n\"height\": 79,\r\n\"weight\": 299,\r\n\"insurance\": \"Self-Insured\",\r\n\"gender\": \"Male\",\r\n\"street\": \"8430 W Sunset Blvd\",\r\n\"city\": \"Los Angeles\",\r\n\"state\": \"CA\",\r\n\"postal\": \"90049\"\r\n    }",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/5",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"5"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Update non-existent patient 404",
-			"request": {
-				"method": "PUT",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\r\n        \"firstName\": \"Hulk\",\r\n\"lastName\": \"Hogan\",\r\n\"ssn\": \"123-45-6789\",\r\n\"email\": \"hulksnewemailaddress@wwf.com\",\r\n\"age\": 66,\r\n\"height\": 79,\r\n\"weight\": 299,\r\n\"insurance\": \"Self-Insured\",\r\n\"gender\": \"Male\",\r\n\"street\": \"8430 W Sunset Blvd\",\r\n\"city\": \"Los Angeles\",\r\n\"state\": \"CA\",\r\n\"postal\": \"90049\"\r\n    }",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/10",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"10"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Update email to a different  patient's email 409",
-			"request": {
-				"method": "PUT",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n\r\n        \"firstName\": \"Almost\",\r\n        \"lastName\": \"Done\",\r\n        \"ssn\": \"555-66-7777\",\r\n        \"email\": \"very.tired@pdf.com\",\r\n        \"street\": \"99 Capstone Blvd\",\r\n        \"city\": \"Greenville\",\r\n        \"state\": \"SC\",\r\n        \"postal\": \"29601\",\r\n        \"age\": 28,\r\n        \"height\": 172,\r\n        \"weight\": 75,\r\n        \"insurance\": \"United\",\r\n        \"gender\": \"Male\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/3",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"3"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Update patient with invalid data 400",
-			"request": {
-				"method": "PUT",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"firstName\": \"Last\",\r\n    \"lastName\": \"Module\",\r\n    \"ssn\": \"123-45-67\",\r\n    \"email\": \"very.tired@pdfcom\",\r\n    \"street\": \"404 Burnout St\",\r\n    \"city\": \"Columbia\",\r\n    \"state\": \"SC\",\r\n    \"postal\": \"29201\",\r\n    \"age\": 29,\r\n    \"height\": 170,\r\n    \"weight\": 65,\r\n    \"insurance\": \"Self-Insured\",\r\n    \"gender\": \"Female\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/1",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"1"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "update encounter data for the patient",
-			"request": {
-				"method": "PUT",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "\r\n{\r\n    \"notes\": \"Still coding\",\r\n    \"visitCode\": \"N3W 3C3\",\r\n    \"provider\": \"New Hospital\",\r\n    \"billingCode\": \"123.456.789-00\",\r\n    \"icd10\": \"Z99\",\r\n    \"totalCost\": 130.0,\r\n    \"copay\": 20.0,\r\n    \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n    \"pulse\": 90,\r\n    \"systolic\": 120,\r\n    \"diastolic\": 85,\r\n    \"date\": \"2020-08-04\"\r\n     \r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/1/encounters/1",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"1",
-						"encounters",
-						"1"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Update non-existent-id encounter 404",
-			"request": {
-				"method": "PUT",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "\r\n{\r\n    \"notes\": \"Still coding\",\r\n    \"visitCode\": \"N3W 3C3\",\r\n    \"provider\": \"New Hospital\",\r\n    \"billingCode\": \"123.456.789-00\",\r\n    \"icd10\": \"Z99\",\r\n    \"totalCost\": 130.0,\r\n    \"copay\": 20.0,\r\n    \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n    \"pulse\": 90,\r\n    \"systolic\": 120,\r\n    \"diastolic\": 85,\r\n    \"date\": \"2020-08-04\"\r\n     \r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/1/encounters/8",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"1",
-						"encounters",
-						"8"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "update encounter with invalid data 400",
-			"request": {
-				"method": "PUT",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "\r\n{\r\n    \"notes\": \"Still coding\",\r\n    \"visitCode\": \"N3W 333\",\r\n    \"provider\": \"New Hospital\",\r\n    \"billingCode\": \"123.456.789-00\",\r\n    \"icd10\": \"Z99\",\r\n    \"totalCost\": 130.0,\r\n    \"copay\": 20.0,\r\n    \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n    \"pulse\": 90,\r\n    \"systolic\": 120,\r\n    \"diastolic\": 85,\r\n    \"date\": \"2020/08/04\"\r\n     \r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/1/encounters/1",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"1",
-						"encounters",
-						"1"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Delete patient without encounters",
-			"request": {
-				"method": "DELETE",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8080/patients/4",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"4"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "delete patient with encounters 409",
-			"request": {
-				"method": "DELETE",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/1",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"1"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "delete non-existent patient 404",
-			"request": {
-				"method": "DELETE",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": ""
-				},
-				"url": {
-					"raw": "http://localhost:8080/patients/10",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"patients",
-						"10"
-					]
-				}
-			},
-			"response": []
-		}
-	]
+  "info": {
+    "_postman_id": "60ecac98-42c7-4927-a5be-bc20c243916e",
+    "name": "Final-Health-Ana",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47888209"
+  },
+  "item": [
+    {
+      "name": "Get all patients",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/patients",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get patient by Id",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get non-existent patient 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/patients/7",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create new patient",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {\r\n        \"firstName\": \"Hulk\",\r\n\"lastName\": \"Hogan\",\r\n\"ssn\": \"123-45-6789\",\r\n\"email\": \"hulksnewemailaddress@wwf.com\",\r\n\"age\": 66,\r\n\"height\": 79,\r\n\"weight\": 299,\r\n\"insurance\": \"Self-Insured\",\r\n\"gender\": \"Male\",\r\n\"street\": \"8430 W Sunset Blvd\",\r\n\"city\": \"Los Angeles\",\r\n\"state\": \"CA\",\r\n\"postal\": \"90049\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create patient with the used email 409",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {\r\n      \"firstName\": \"Hulk\",\r\n\"lastName\": \"Hogan\",\r\n\"ssn\": \"123-45-6789\",\r\n\"email\": \"almost.done@pdf.com\",\r\n\"age\": 66,\r\n\"height\": 79,\r\n\"weight\": 299,\r\n\"insurance\": \"Self-Insured\",\r\n\"gender\": \"Male\",\r\n\"street\": \"8430 W Sunset Blvd\",\r\n\"city\": \"Los Angeles\",\r\n\"state\": \"CA\",\r\n\"postal\": \"90049\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create patient with invalid data 400",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {\r\n        \"firstName\": \"Test\",\r\n        \"lastName\": \"Api\",\r\n        \"ssn\": \"123-45-89\",\r\n        \"email\": \"test.api@pdfcom\",\r\n        \"street\": \"404 Burnout St\",\r\n        \"city\": \"Columbia\",\r\n        \"state\": \"SC\",\r\n        \"zipCode\": \"29201\",\r\n        \"age\": 33,\r\n        \"height\": 70,\r\n        \"weight\": 65,\r\n        \"insurance\": \"Self-Insured\",\r\n        \"gender\": \"Female\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create encounter for the patient",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{      \r\n     \"notes\": \"Barely awake but still coding\",\r\n        \"visitCode\": \"N3W 4C3\",\r\n        \"provider\": \"New Hospital\",\r\n        \"billingCode\": \"123.456.789-00\",\r\n        \"icd10\": \"Z99\",\r\n        \"totalCost\": 110.0,\r\n        \"copay\": 20.0,\r\n        \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n        \"pulse\": 100,\r\n        \"systolic\": 130,\r\n        \"diastolic\": 85,\r\n        \"date\": \"2020-08-04\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/1/encounters",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "1",
+            "encounters"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create encounter with an invalid data 400",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{      \r\n     \"notes\": \"Barely awake but still coding\",\r\n        \"visitCode\": \"N3W 443\",\r\n        \"provider\": \"New Hospital\",\r\n        \"billingCode\": \"123.456.789-00\",\r\n        \"icd10\": \"Z99\",\r\n        \"totalCost\": 110.0,\r\n        \"copay\": 20.0,\r\n        \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n        \"pulse\": 100,\r\n        \"systolic\": 130,\r\n        \"diastolic\": 85,\r\n        \"date\": \"2020/08-04\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/1/encounters",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "1",
+            "encounters"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update patient",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {\r\n       \"firstName\": \"Hulk\",\r\n\"lastName\": \"Hogan\",\r\n\"ssn\": \"123-45-6789\",\r\n\"email\": \"hulksnewemailaddress@wwf.com\",\r\n\"age\": 76,\r\n\"height\": 79,\r\n\"weight\": 299,\r\n\"insurance\": \"Self-Insured\",\r\n\"gender\": \"Male\",\r\n\"street\": \"8430 W Sunset Blvd\",\r\n\"city\": \"Los Angeles\",\r\n\"state\": \"CA\",\r\n\"postal\": \"90049\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update non-existent patient 404",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {\r\n        \"firstName\": \"Hulk\",\r\n\"lastName\": \"Hogan\",\r\n\"ssn\": \"123-45-6789\",\r\n\"email\": \"hulksnewemailaddress@wwf.com\",\r\n\"age\": 66,\r\n\"height\": 79,\r\n\"weight\": 299,\r\n\"insurance\": \"Self-Insured\",\r\n\"gender\": \"Male\",\r\n\"street\": \"8430 W Sunset Blvd\",\r\n\"city\": \"Los Angeles\",\r\n\"state\": \"CA\",\r\n\"postal\": \"90049\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "10"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update email to a different  patient's email 409",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\r\n        \"firstName\": \"Almost\",\r\n        \"lastName\": \"Done\",\r\n        \"ssn\": \"555-66-7777\",\r\n        \"email\": \"very.tired@pdf.com\",\r\n        \"street\": \"99 Capstone Blvd\",\r\n        \"city\": \"Greenville\",\r\n        \"state\": \"SC\",\r\n        \"postal\": \"29601\",\r\n        \"age\": 28,\r\n        \"height\": 172,\r\n        \"weight\": 75,\r\n        \"insurance\": \"United\",\r\n        \"gender\": \"Male\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update patient with invalid data 400",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Last\",\r\n    \"lastName\": \"Module\",\r\n    \"ssn\": \"123-45-67\",\r\n    \"email\": \"very.tired@pdfcom\",\r\n    \"street\": \"404 Burnout St\",\r\n    \"city\": \"Columbia\",\r\n    \"state\": \"SC\",\r\n    \"postal\": \"29201\",\r\n    \"age\": 29,\r\n    \"height\": 170,\r\n    \"weight\": 65,\r\n    \"insurance\": \"Self-Insured\",\r\n    \"gender\": \"Female\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update encounter data for the patient",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"notes\": \"Still coding\",\r\n    \"visitCode\": \"N3W 3C3\",\r\n    \"provider\": \"New Hospital\",\r\n    \"billingCode\": \"123.456.789-00\",\r\n    \"icd10\": \"Z99\",\r\n    \"totalCost\": 130.0,\r\n    \"copay\": 20.0,\r\n    \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n    \"pulse\": 90,\r\n    \"systolic\": 120,\r\n    \"diastolic\": 85,\r\n    \"date\": \"2020-08-04\"\r\n     \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/1/encounters/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "1",
+            "encounters",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update non-existent-id encounter 404",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"notes\": \"Still coding\",\r\n    \"visitCode\": \"N3W 3C3\",\r\n    \"provider\": \"New Hospital\",\r\n    \"billingCode\": \"123.456.789-00\",\r\n    \"icd10\": \"Z99\",\r\n    \"totalCost\": 130.0,\r\n    \"copay\": 20.0,\r\n    \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n    \"pulse\": 90,\r\n    \"systolic\": 120,\r\n    \"diastolic\": 85,\r\n    \"date\": \"2020-08-04\"\r\n     \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/1/encounters/8",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "1",
+            "encounters",
+            "8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update encounter with invalid data 400",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"notes\": \"Still coding\",\r\n    \"visitCode\": \"N3W 333\",\r\n    \"provider\": \"New Hospital\",\r\n    \"billingCode\": \"123.456.789-00\",\r\n    \"icd10\": \"Z99\",\r\n    \"totalCost\": 130.0,\r\n    \"copay\": 20.0,\r\n    \"chiefComplaint\": \"Extreme sleep deprivation\",\r\n    \"pulse\": 90,\r\n    \"systolic\": 120,\r\n    \"diastolic\": 85,\r\n    \"date\": \"2020/08/04\"\r\n     \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/1/encounters/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "1",
+            "encounters",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete patient without encounters",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/patients/4",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "4"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete patient with encounters 409",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete non-existent patient 404",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:8080/patients/10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "patients",
+            "10"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
 }
