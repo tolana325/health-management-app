@@ -50,8 +50,8 @@ public class Patient {
   @NotBlank
   @Pattern(regexp = "\\d{5}(-\\d{4})?")
   @JsonProperty("postal")
+  @JsonAlias({"zip", "zipCode"})
   private String zipCode;
-
 
   @NotNull
   @Min(0)
