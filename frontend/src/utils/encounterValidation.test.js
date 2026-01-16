@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateEncounter } from './encounterValidation';
+import validateEncounter from './encounterValidation';
 
 describe('validateEncounter', () => {
   it('returns errors when required fields are missing', () => {
